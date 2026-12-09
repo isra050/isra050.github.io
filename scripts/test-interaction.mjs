@@ -7,7 +7,7 @@ try {
  for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4321/')).ok)break}catch{}await new Promise(r=>setTimeout(r,250))}
  browser=await chromium.launch();
  for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,568]]){
-  const page=await browser.newPage({viewport:{width,height},colorScheme:'dark'});
+  const page=await browser.newPage({viewport:{width,height},colorScheme:'dark',hasTouch:width<=760});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:4321/');await page.waitForTimeout(250);
   assert.equal(await page.locator('.sheet').count(),3);
@@ -17,6 +17,7 @@ try {
   if(await page.locator('.press-track').evaluate(el=>el.classList.contains('press-active'))){
    const mobile=width<=760;
    await page.evaluate(()=>{const t=document.querySelector('.press-track'),s=t.querySelector('.press-stage'),m=t.querySelector('.mobile-start'),header=document.querySelector('.header'),top=header.offsetHeight+5;const start=(innerWidth<=760?m.getBoundingClientRect().top:t.getBoundingClientRect().top-15)+scrollY-top;const step=innerWidth<=760?Math.max(245,Math.round(s.offsetHeight*.52)):Math.max(300,Math.round(innerHeight*.62));window.scrollTo({top:start+step,behavior:'instant'})});
+   await page.mouse.move(1,1);
    await page.waitForTimeout(500);assert.match(await page.locator('#press-count').innerText(),/01 \/ 03/);assert.equal(await page.locator('.sheet.current').count(),1);
    const play=page.locator('.sheet[data-project="soy-altar"] .preview-play');
    assert.equal(await play.count(),1,'real video preview must exist');
