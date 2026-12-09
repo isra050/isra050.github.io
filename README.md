@@ -11,3 +11,6 @@ Node 24 recomendado. Ejecutar npm install, npm run dev, npm run build y npm run 
 - public/defensa.html y archivo de Google conservados. Dominio temporal: isra050.github.io. Email previo; agenda, WhatsApp y envío del formulario pendientes. El formulario solo prepara/copia el mensaje.
 
 Antes de publicar: verificar compilación, generar package-lock.json, comprobar animación en móviles reales, incorporar capturas auténticas, acordar redirecciones y dominio, actualizar SEO y configurar el despliegue Astro. No cambiar main hasta validar.
+
+## Curaduría y animación
+Destacados: Soy Altar, EduFinance (en pausa) y Desloque Party. LD Constructora queda en reserva. Se retiraron RigeOps, bot de WhatsApp y asistencia facial del catálogo público. Las dos antiguas rutas de casos retirados redirigen al inicio para evitar enlaces rotos. La captura auténtica de Soy Altar se obtiene con `npm run capture:soy-altar` tras `npx playwright install chromium`; el build usa la captura solo si existe. El campo instagramPost acepta el enlace exacto del post/reel público; no se renderiza el embed si falta. La animación conserva V.07, mide geometría al cambiar el viewport y aplica interpolación corta con requestAnimationFrame sin secuestrar el scroll. `npm run test:interaction` verifica el build en Chromium.

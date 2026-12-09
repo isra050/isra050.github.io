@@ -1,11 +1,14 @@
 ---
-import type {Project,Locale} from '../data/projects';
+import { existsSync } from 'node:fs';
+import type {Project, Locale} from '../data/projects';
 interface Props {project:Project;index:number;lang:Locale}
 const {project,index,lang}=Astro.props;
 const Tag=project.url?'a':'article';
 const number=String(index+1).padStart(2,'0');
+const cover=project.cover && existsSync('public'+project.cover) ? project.cover : null;
+const mobile=project.mobileCover && existsSync('public'+project.mobileCover) ? project.mobileCover : null;
 ---
-<Tag class="project-card sheet" href={project.url||undefined} target={project.url?'_blank':undefined} rel={project.url?'noopener noreferrer':undefined}>
-<div class="art site-cover">{project.cover?<img src={project.cover} alt={(lang==='en'?'Website screenshot: ':'Captura real del sitio web: ')+project.name} loading="eager" decoding="async"/>:<div class="cover-pending"><span class="micro">{number} / {lang==='en'?'WEBSITE PREVIEW':'VISTA DEL SITIO'}</span><span class="cover-domain">{project.url?new URL(project.url).hostname:project.name}</span><span class="micro">{lang==='en'?'Actual screenshot pending':'Captura real pendiente'}</span></div>}</div>
+<Tag class="project-card sheet" data-project={project.slug} href={project.url||undefined} target={project.url?'_blank':undefined} rel={project.url?'noopener noreferrer':undefined}>
+<div class="art site-cover">{cover?<picture>{mobile&&<source media="(max-width:760px)" srcset={mobile}/>}<img src={cover} alt={(lang==='en'?'Actual website screenshot: ':'Captura real del sitio web: ')+project.name} loading={index===0?'eager':'lazy'} decoding="async"/></picture>:<div class="cover-pending"><span class="micro">{number} / {lang==='en'?'WEBSITE PREVIEW':'VISTA DEL SITIO'}</span><span class="cover-domain">{project.url?new URL(project.url).hostname:project.name}</span><span class="micro">{lang==='en'?'Actual screenshot pending':'Captura real pendiente'}</span></div>}</div>
 <div class="project-info"><div><span class="micro status">{project.status[lang]} / {number}</span><h3>{project.name}</h3><span class="micro">{project.category[lang]}</span><p>{project.description[lang]}</p></div>{project.url?<span aria-hidden="true" class="arrow">↗</span>:<span class="micro">{lang==='en'?'COMING SOON':'PRÓXIMAMENTE'}</span>}</div>
 </Tag>

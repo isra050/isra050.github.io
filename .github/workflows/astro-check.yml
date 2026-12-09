@@ -1,7 +1,7 @@
 name: Astro migration check
 on:
   push:
-    branches: [galicia-studio-astro]
+    branches: [galicia-studio-astro, galicia-studio-refinement]
   pull_request:
     branches: [main]
 permissions:
@@ -15,5 +15,11 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Capture authentic Soy Altar website
+        continue-on-error: true
+        run: npm run capture:soy-altar
       - run: npm run build
+      - run: npm run test:interaction
       - run: test -f dist/index.html && test -f dist/en/index.html && test -f dist/defensa.html && test -f dist/googlea11a1bd169a52164.html

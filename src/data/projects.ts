@@ -1,13 +1,13 @@
-export type Locale='es'|'en';
-type Localized=Record<Locale,string>;
-export interface Project {slug:string;name:string;url:string|null;cover:string|null;featured:boolean;category:Localized;description:Localized;status:Localized}
-// Covers must be genuine website screenshots, not conceptual graphics.
-export const projects: Project[]=[
+export type Locale = 'es' | 'en';
+type Localized = Record<Locale, string>;
+export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; instagramPost?: string | null; featured: boolean; category: Localized; description: Localized; status: Localized }
+// Use only authentic screenshots. Set instagramPost to the exact public post/reel permalink.
+export const projects: Project[] = [
   {
     "slug": "soy-altar",
     "name": "Soy Altar",
     "url": "https://soyaltar.com",
-    "cover": null,
+    "cover": "/projects/soy-altar-desktop.png",
     "featured": true,
     "category": {
       "es": "Sitio web · Música",
@@ -20,7 +20,9 @@ export const projects: Project[]=[
     "status": {
       "es": "Publicado",
       "en": "Live"
-    }
+    },
+    "mobileCover": "/projects/soy-altar-mobile.png",
+    "instagramPost": null
   },
   {
     "slug": "edufinance",
@@ -37,8 +39,27 @@ export const projects: Project[]=[
       "en": "Financial management and school payment collection platform."
     },
     "status": {
-      "es": "Producto propio",
-      "en": "Independent product"
+      "es": "En pausa · web en renovación",
+      "en": "Paused · website refresh"
+    }
+  },
+  {
+    "slug": "desloque-party",
+    "name": "Desloque Party",
+    "url": null,
+    "cover": null,
+    "featured": true,
+    "category": {
+      "es": "PWA · Eventos",
+      "en": "PWA · Events"
+    },
+    "description": {
+      "es": "Espacios privados para eventos e invitaciones.",
+      "en": "Private spaces for events and invitations."
+    },
+    "status": {
+      "es": "Web en preparación",
+      "en": "Website in preparation"
     }
   },
   {
@@ -46,7 +67,7 @@ export const projects: Project[]=[
     "name": "LD Constructora",
     "url": null,
     "cover": null,
-    "featured": true,
+    "featured": false,
     "category": {
       "es": "Software · Construcción",
       "en": "Software · Construction"
@@ -59,82 +80,6 @@ export const projects: Project[]=[
       "es": "En desarrollo",
       "en": "In development"
     }
-  },
-  {
-    "slug": "rigeops",
-    "name": "RigeOps",
-    "url": null,
-    "cover": null,
-    "featured": false,
-    "category": {
-      "es": "ERP · Punto de venta",
-      "en": "ERP · Point of sale"
-    },
-    "description": {
-      "es": "ERP y punto de venta para operaciones en Venezuela.",
-      "en": "ERP and point of sale for Venezuelan businesses."
-    },
-    "status": {
-      "es": "Pendiente de web",
-      "en": "Website pending"
-    }
-  },
-  {
-    "slug": "bot-ventas-whatsapp",
-    "name": "Bot de ventas por WhatsApp",
-    "url": null,
-    "cover": null,
-    "featured": false,
-    "category": {
-      "es": "Automatización · IA",
-      "en": "Automation · AI"
-    },
-    "description": {
-      "es": "Bot de ventas y atención sobre WhatsApp Cloud API.",
-      "en": "Sales and support bot on WhatsApp Cloud API."
-    },
-    "status": {
-      "es": "Pendiente de web",
-      "en": "Website pending"
-    }
-  },
-  {
-    "slug": "desloque-party",
-    "name": "Desloque Party",
-    "url": null,
-    "cover": null,
-    "featured": false,
-    "category": {
-      "es": "PWA · Eventos",
-      "en": "PWA · Events"
-    },
-    "description": {
-      "es": "Espacios privados para eventos e invitaciones.",
-      "en": "Private spaces for events and invitations."
-    },
-    "status": {
-      "es": "Pendiente de web",
-      "en": "Website pending"
-    }
-  },
-  {
-    "slug": "asistencia-facial",
-    "name": "Control de asistencia facial",
-    "url": null,
-    "cover": null,
-    "featured": false,
-    "category": {
-      "es": "Software de escritorio",
-      "en": "Desktop software"
-    },
-    "description": {
-      "es": "Proyecto universitario de control de asistencia con PIN y reconocimiento facial.",
-      "en": "University attendance project with PIN and facial recognition."
-    },
-    "status": {
-      "es": "Pendiente de web",
-      "en": "Website pending"
-    }
   }
 ];
-export const featuredProjects=projects.filter(p=>p.featured);
+export const featuredProjects = projects.filter(p => p.featured);
