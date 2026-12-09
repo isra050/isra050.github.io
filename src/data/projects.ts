@@ -1,6 +1,6 @@
 export type Locale = 'es' | 'en';
 type Localized = Record<Locale, string>;
-export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; instagramPost?: string | null; featured: boolean; category: Localized; description: Localized; status: Localized }
+export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; instagramPost?: string | null; featured: boolean; category: Localized; description: Localized; status: Localized }
 // Use only authentic screenshots. Set instagramPost to the exact public post/reel permalink.
 export const projects: Project[] = [
   {
@@ -22,6 +22,8 @@ export const projects: Project[] = [
       "en": "Live"
     },
     "mobileCover": "/projects/soy-altar-mobile.png",
+    "shareCover": "/projects/soy-altar-share.jpg",
+    "shareCoverSource": "https://soyaltar.com/fotos/soy-altar-compartir.jpg",
     "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/"
   },
   {
@@ -83,3 +85,5 @@ export const projects: Project[] = [
   }
 ];
 export const featuredProjects = projects.filter(p => p.featured);
+
+export const projectPath=(slug:string,lang:Locale)=>lang==='en'?'/en/projects/'+slug+'/':'/proyectos/'+slug+'/';

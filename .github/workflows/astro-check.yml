@@ -1,7 +1,7 @@
 name: Astro migration check
 on:
   push:
-    branches: [galicia-studio-astro, galicia-studio-refinement]
+    branches: [galicia-studio-astro, galicia-studio-refinement, galicia-project-cases]
   pull_request:
     branches: [main]
 permissions:
@@ -27,4 +27,4 @@ jobs:
         run: npm run capture:soy-altar
       - run: npm run build
       - run: npm run test:interaction
-      - run: test -f dist/index.html && test -f dist/en/index.html && test -f dist/defensa.html && test -f dist/googlea11a1bd169a52164.html
+      - run: test -f dist/proyectos/soy-altar/index.html && test -f dist/en/projects/soy-altar/index.html && test -f dist/projects/soy-altar-share.jpg && test -f dist/index.html && test -f dist/en/index.html && test -f dist/defensa.html && test -f dist/googlea11a1bd169a52164.html

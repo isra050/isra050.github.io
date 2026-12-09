@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { mkdir, rename, rm, mkdtemp } from 'node:fs/promises';
+import { mkdir, rename, rm, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
@@ -21,6 +21,16 @@ try {
    await page.waitForTimeout(1200);
    const title=await page.title(),body=await page.locator('body').innerText();
    if(!/soy\s*altar/i.test(title+' '+body)||/just a moment|access denied|verify you are human/i.test(title))throw new Error('Actual Soy Altar page not verified');
+   if(name==='desktop'){
+    // Use the live Open Graph image, not a screenshot or recreated artwork.
+    const declared=await page.locator('meta[property="og:image"]').first().getAttribute('content').catch(()=>null);
+    const share=new URL(declared||'https://soyaltar.com/fotos/soy-altar-compartir.jpg',page.url()).href;
+    const image=await context.request.get(share,{timeout:30000});
+    if(!image.ok()||!/^image\/jpeg/i.test(image.headers()['content-type']||''))throw new Error('Official Open Graph JPEG unavailable: '+share);
+    const bytes=await image.body();if(bytes.length<1000||bytes[0]!==255||bytes[1]!==216)throw new Error('Invalid official Open Graph image');
+    await writeFile(dir+'/soy-altar-share.jpg',bytes);
+    console.log('Official Open Graph image:',share);
+   }
    const temp=dir+'/soy-altar-'+name+'.tmp.png';await page.screenshot({path:temp,animations:'disabled',fullPage:false,timeout:20000});await rename(temp,dir+'/soy-altar-'+name+'.png');
    // Warm lazy images in the first three viewports, then record real rendered scroll frames.
    const limit=await page.evaluate(()=>Math.min(Math.max(0,document.documentElement.scrollHeight-innerHeight),innerHeight*2.5));
