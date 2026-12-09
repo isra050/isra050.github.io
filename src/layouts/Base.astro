@@ -1,0 +1,14 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props {lang:'es'|'en'}
+const {lang}=Astro.props;
+const title=lang==='es'?'Galicia Studio — Diseño y tecnología | Israel Galicia':'Galicia Studio — Design and technology | Israel Galicia';
+const description=lang==='es'?'Estudio digital independiente de Israel Galicia. Diseño web, software a medida y experiencias digitales desde Venezuela.':'Independent digital studio by Israel Galicia. Web design, custom software and digital experiences from Venezuela.';
+const root=Astro.site||new URL('https://isra050.github.io');
+const canonical=new URL(lang==='en'?'/en/':'/',root);
+const schema={'@context':'https://schema.org','@type':'WebSite',name:'Galicia Studio',url:root.href,inLanguage:['es','en'],publisher:{'@type':'Organization',name:'Galicia Studio',founder:{'@type':'Person',name:'Israel Galicia',sameAs:['https://github.com/isra050','https://www.linkedin.com/in/israel-galicia']}}};
+---
+<!DOCTYPE html>
+<html lang={lang}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="only light"/><meta name="theme-color" content="#faf2e6"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical.href}/><link rel="alternate" hreflang="es" href={new URL('/',root).href}/><link rel="alternate" hreflang="en" href={new URL('/en/',root).href}/><link rel="alternate" hreflang="x-default" href={new URL('/',root).href}/><link rel="icon" href="/brand/logo.svg" type="image/svg+xml"/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical.href}/><meta property="og:site_name" content="Galicia Studio"/><script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}></script></head><body><a class="skip" href="#main">{lang==='en'?'Skip to content':'Saltar al contenido'}</a><Header lang={lang}/><main id="main"><slot/></main><Footer lang={lang}/><script>import '../scripts/site.js';</script></body></html>

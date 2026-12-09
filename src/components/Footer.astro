@@ -1,0 +1,6 @@
+---
+
+interface Props { lang: 'es' | 'en' }
+const {lang}=Astro.props;
+---
+<footer class="footer"><div class="shell foot-grid micro"><span>GALICIA STUDIO © 2026</span><span>DESIGN + TECHNOLOGY</span><a class="toplink" href="#home"><span data-en="BACK TO TOP ↑" data-es="VOLVER ARRIBA ↑">{lang === 'en' ? "BACK TO TOP ↑" : "VOLVER ARRIBA ↑"}</span></a></div></footer>

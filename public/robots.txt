@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://isra050.github.io/sitemap.xml
