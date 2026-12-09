@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Press from './Press.astro';
+import InstagramPost from './InstagramPost.astro';
 import Ticker from './Ticker.astro';
 import Services from './Services.astro';
 import Studio from './Studio.astro';
@@ -8,4 +9,4 @@ import Contact from './Contact.astro';
 interface Props {lang:'es'|'en'}
 const {lang}=Astro.props;
 ---
-<Base lang={lang}><div id="landing" class="route"><Press lang={lang}/><Ticker lang={lang}/><Services lang={lang}/><Studio lang={lang}/><Contact lang={lang}/></div><script>import '../scripts/press.js';</script></Base>
+<Base lang={lang}><div id="landing" class="route"><Press lang={lang}/><InstagramPost lang={lang}/><Ticker lang={lang}/><Services lang={lang}/><Studio lang={lang}/><Contact lang={lang}/></div><script>import '../scripts/press.js';</script></Base>

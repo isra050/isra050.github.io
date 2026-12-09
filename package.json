@@ -9,9 +9,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "capture:soy-altar": "node scripts/capture-soy-altar.mjs",
+    "test:interaction": "node scripts/test-interaction.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
   }
 }
