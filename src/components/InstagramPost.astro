@@ -5,7 +5,7 @@ const {lang}=Astro.props;
 const post=projects.find(p=>p.slug==='soy-altar')?.instagramPost;
 const url=post && /^https:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/[A-Za-z0-9_-]+\/?$/.test(post) ? post.replace(/\/?$/,'/') : null;
 ---
-{url && <section class="shell section instagram-feature" aria-labelledby="instagram-title"><div class="section-top micro"><span>SOY ALTAR / INSTAGRAM</span><span>↗</span></div><div class="instagram-grid"><div><h2 id="instagram-title">{lang==='es'?'El proyecto, en movimiento.':'The project, in motion.'}</h2><p>{lang==='es'?'Conoce la publicación original de la web de Soy Altar.':'See the original post about the Soy Altar website.'}</p><a class="cta" href={url} target="_blank" rel="noopener noreferrer">{lang==='es'?'Abrir publicación':'Open post'} ↗</a></div><div class="instagram-preview"><button type="button" class="cta instagram-load" data-instagram={url}>{lang==='es'?'Cargar vista previa de Instagram':'Load Instagram preview'}</button><div class="instagram-embed" aria-live="polite"></div><p class="micro">{lang==='es'?'La vista previa se carga desde Instagram al solicitarla.':'The preview loads from Instagram on request.'}</p></div></div></section>}
+{url && <section id="soy-altar-reel" class="shell section instagram-feature" aria-labelledby="instagram-title"><div class="section-top micro"><span>SOY ALTAR / INSTAGRAM</span><span>↗</span></div><div class="instagram-grid"><div><h2 id="instagram-title">{lang==='es'?'Soy Altar, en movimiento.':'Soy Altar, in motion.'}</h2><p>{lang==='es'?'La publicación original del lanzamiento de su web.':'The original post about its website launch.'}</p><a class="cta" href={url} target="_blank" rel="noopener noreferrer">{lang==='es'?'Abrir publicación':'Open post'} ↗</a></div><div class="instagram-preview"><button type="button" class="cta instagram-load" data-instagram={url}>{lang==='es'?'Cargar vista previa de Instagram':'Load Instagram preview'}</button><div class="instagram-embed" aria-live="polite"></div><p class="micro">{lang==='es'?'La vista previa se carga desde Instagram al solicitarla.':'The preview loads from Instagram on request.'}</p></div></div></section>}
 <script>
 document.querySelectorAll<HTMLButtonElement>('.instagram-load').forEach(button=>{
  button.addEventListener('click',()=>{
@@ -16,7 +16,7 @@ document.querySelectorAll<HTMLButtonElement>('.instagram-load').forEach(button=>
   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=document.documentElement.lang==='en'?'View the original Instagram post':'Ver publicación original en Instagram';quote.append(a);target.replaceChildren(quote);button.hidden=true;
   const process=()=>{(window as typeof window & {instgrm?:{Embeds?:{process:()=>void}}}).instgrm?.Embeds?.process()};
   if(document.querySelector('script[src="https://www.instagram.com/embed.js"]')){process();return;}
-  const script=document.createElement('script');script.src='https://www.instagram.com/embed.js';script.async=true;script.onload=process;document.head.append(script);
+  const script=document.createElement('script');script.src='https://www.instagram.com/embed.js';script.async=true;script.onload=process;script.onerror=()=>{target.setAttribute('data-embed-unavailable','true');};document.head.append(script);
  },{once:true});
 });
 </script>

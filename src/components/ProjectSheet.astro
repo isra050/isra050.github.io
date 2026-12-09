@@ -1,14 +1,28 @@
 ---
 import { existsSync } from 'node:fs';
-import type {Project, Locale} from '../data/projects';
+import type { Project, Locale } from '../data/projects';
 interface Props {project:Project;index:number;lang:Locale}
 const {project,index,lang}=Astro.props;
-const Tag=project.url?'a':'article';
 const number=String(index+1).padStart(2,'0');
-const cover=project.cover && existsSync('public'+project.cover) ? project.cover : null;
-const mobile=project.mobileCover && existsSync('public'+project.mobileCover) ? project.mobileCover : null;
+const en=lang==='en';
+const cover=project.cover&&existsSync('public'+project.cover)?project.cover:null;
+const mobile=project.mobileCover&&existsSync('public'+project.mobileCover)?project.mobileCover:null;
+const soy=project.slug==='soy-altar';
+const desktopVideo=soy&&existsSync('public/projects/soy-altar-desktop.mp4')?'/projects/soy-altar-desktop.mp4':null;
+const mobileVideo=soy&&existsSync('public/projects/soy-altar-mobile.mp4')?'/projects/soy-altar-mobile.mp4':null;
+const preview=!!(desktopVideo&&mobileVideo);
+const Tag=project.url&&!soy?'a':'article';
+const visit=en?'Visit website':'Visitar web';
 ---
-<Tag class="project-card sheet" data-project={project.slug} href={project.url||undefined} target={project.url?'_blank':undefined} rel={project.url?'noopener noreferrer':undefined}>
-<div class="art site-cover">{cover?<picture>{mobile&&<source media="(max-width:760px)" srcset={mobile}/>}<img src={cover} alt={(lang==='en'?'Actual website screenshot: ':'Captura real del sitio web: ')+project.name} loading={index===0?'eager':'lazy'} decoding="async"/></picture>:<div class="cover-pending"><span class="micro">{number} / {lang==='en'?'WEBSITE PREVIEW':'VISTA DEL SITIO'}</span><span class="cover-domain">{project.url?new URL(project.url).hostname:project.name}</span><span class="micro">{lang==='en'?'Actual screenshot pending':'Captura real pendiente'}</span></div>}</div>
-<div class="project-info"><div><span class="micro status">{project.status[lang]} / {number}</span><h3>{project.name}</h3><span class="micro">{project.category[lang]}</span><p>{project.description[lang]}</p></div>{project.url?<span aria-hidden="true" class="arrow">↗</span>:<span class="micro">{lang==='en'?'COMING SOON':'PRÓXIMAMENTE'}</span>}</div>
+<Tag class="project-card sheet" data-project={project.slug} href={project.url&&!soy?project.url:undefined} target={project.url&&!soy?'_blank':undefined} rel={project.url&&!soy?'noopener noreferrer':undefined}>
+<div class="art site-cover" data-preview={preview?'true':undefined}>
+{cover?<picture>{mobile&&<source media="(max-width:760px)" srcset={mobile}/>}<img src={cover} alt={(en?'Actual website screenshot: ':'Captura real del sitio web: ')+project.name} loading={index===0?'eager':'lazy'} decoding="async"/></picture>:<div class="cover-pending"><span class="micro">{number} / {en?'WEBSITE PREVIEW':'VISTA DEL SITIO'}</span><span class="cover-domain">{project.url?new URL(project.url).hostname:project.name}</span><span class="micro">{en?'Actual screenshot pending':'Captura real pendiente'}</span></div>}
+{preview&&<video class="walkthrough" muted playsinline preload="none" data-desktop={desktopVideo} data-mobile={mobileVideo} aria-hidden="true"></video>}
+{soy&&project.url&&<a class="cover-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={visit+' · '+project.name}></a>}
+{preview&&<button type="button" class="preview-play" aria-pressed="false" aria-label={en?'Play website walkthrough':'Reproducir recorrido de la web'} data-play={en?'Play preview':'Ver recorrido'} data-pause={en?'Stop preview':'Detener recorrido'}><span aria-hidden="true" class="preview-icon">▷</span><span class="preview-label">{en?'Play preview':'Ver recorrido'}</span></button>}
+</div>
+<div class="project-info"><div><span class="micro status">{project.status[lang]} / {number}</span><h3>{project.name}</h3><span class="micro">{project.category[lang]}</span><p>{project.description[lang]}</p>{soy&&project.instagramPost&&<a class="textlink reel-jump" href="#soy-altar-reel">{en?'Watch original Reel':'Ver Reel original'} ↗</a>}</div>{soy&&project.url?<a class="arrow" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={visit+' · '+project.name}>↗</a>:project.url?<span aria-hidden="true" class="arrow">↗</span>:<span class="micro">{en?'COMING SOON':'PRÓXIMAMENTE'}</span>}</div>
 </Tag>
+<script>
+import '../scripts/project-preview.js';
+</script>

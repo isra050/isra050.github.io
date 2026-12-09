@@ -17,8 +17,9 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Capture authentic Soy Altar website
-        continue-on-error: true
+      - name: Verify FFmpeg
+        run: ffmpeg -version
+      - name: Capture authentic Soy Altar website and walkthrough
         run: npm run capture:soy-altar
       - run: npm run build
       - run: npm run test:interaction

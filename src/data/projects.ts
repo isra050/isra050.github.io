@@ -22,7 +22,7 @@ export const projects: Project[] = [
       "en": "Live"
     },
     "mobileCover": "/projects/soy-altar-mobile.png",
-    "instagramPost": null
+    "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/"
   },
   {
     "slug": "edufinance",
