@@ -120,3 +120,6 @@ html,body{background-color:#faf2e6;color:#151512}
 
 /* Approved 2:1 and 1:1 editorial covers, framed by the artwork itself. */
 .sheet .editorial-cover{background:#faf2e6;border:0;overflow:hidden}.sheet .editorial-cover picture{position:absolute;inset:0;display:block}.sheet .editorial-cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:none!important}.sheet .editorial-cover picture,.sheet .editorial-cover img{pointer-events:none}
+
+/* Two direct project actions, no embedded media or player. */
+.case-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.case-actions .cta{justify-content:space-between;max-width:100%}@media(max-width:400px){.case-actions{align-items:stretch;flex-direction:column}.case-actions .cta{width:100%}}

@@ -38,16 +38,12 @@ try {
   assert.equal(await page.locator('.case-visit').getAttribute('href'),'https://soyaltar.com');
   assert.equal(await page.locator('.case-back').getAttribute('href'),'/#work');
   assert.equal(await page.locator('.case-screens img').count(),2);
-  assert.equal(await page.locator('.case-player video').count(),1);
+  assert.equal(await page.locator('.project-case video,.case-player,.instagram-feature,.instagram-load').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on case');
-  const video=page.locator('.case-player video');
-  await page.locator('[data-device="mobile"]').click();assert.match(await video.getAttribute('src'),/mobile\.mp4$/);
-  await video.evaluate(v=>v.play());await page.waitForFunction(()=>document.querySelector('.case-player video')?.readyState>=2);await video.evaluate(v=>v.pause());
-  await page.locator('[data-device="desktop"]').click();assert.match(await video.getAttribute('src'),/desktop\.mp4$/);
-  assert.equal(await page.locator('#soy-altar-reel a.cta').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
+  assert.equal(await page.locator('.case-promo').count(),1);
+  assert.equal(await page.locator('.case-promo').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
+  assert.equal(await page.locator('.case-promo').getAttribute('target'),'_blank');
   assert.equal(await page.locator('script[src="https://www.instagram.com/embed.js"]').count(),0);
-  await page.route('https://www.instagram.com/embed.js',r=>r.fulfill({contentType:'application/javascript',body:'window.instgrm={Embeds:{process(){}}}'}));
-  await page.locator('.instagram-load').click();assert.equal(await page.locator('.instagram-media').getAttribute('data-instgrm-permalink'),'https://www.instagram.com/reel/Dgp64BkPayx/');
   assert.deepEqual(errors,[]);await page.close();console.log('Passed home + internal case:',width,height);
  }
  const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:390,height:844}});

@@ -19,3 +19,6 @@ Soy Altar: capture script produces a real desktop and mobile screenshot plus a s
 
 ## Internal project pages
 Home cards link to localized internal case pages in the same tab. Soy Altar's cover is the official Open Graph image downloaded from its own published website, with a source URL fallback for local development. Actual screenshots, device-selectable walkthrough and Instagram embed belong to its case page, not the home. Other selected projects have truthful in-progress case pages. Existing Spanish case paths are replaced by Astro routes. No external visit is triggered by a home card.
+
+### Current Soy Altar presentation
+The case study keeps authentic desktop/mobile screenshots and the official share photo. The generated walkthrough videos and Instagram embed have been removed; a single promotional-video link opens the original Reel in a new tab. The capture workflow no longer requires FFmpeg.

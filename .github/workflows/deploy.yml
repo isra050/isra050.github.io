@@ -21,13 +21,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Install and verify FFmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          ffmpeg -version
-          ffmpeg -hide_banner -encoders 2>/dev/null | grep libx264
-      - name: Capture authentic Soy Altar website and walkthrough
+      - name: Capture authentic Soy Altar website
         run: npm run capture:soy-altar
       - run: npm run build
       - run: npm run test:interaction
