@@ -1,6 +1,6 @@
 export type Locale = 'es' | 'en';
 type Localized = Record<Locale, string>;
-export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; instagramPost?: string | null; featured: boolean; category: Localized; description: Localized; status: Localized }
+export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; editorialDesktop?: string; editorialMobile?: string; instagramPost?: string | null; featured: boolean; category: Localized; description: Localized; status: Localized }
 // Use only authentic screenshots. Set instagramPost to the exact public post/reel permalink.
 export const projects: Project[] = [
   {
@@ -23,6 +23,8 @@ export const projects: Project[] = [
     },
     "mobileCover": "/projects/soy-altar-mobile.png",
     "shareCover": "/projects/soy-altar-share.jpg",
+    "editorialDesktop": "/covers/soy-altar-cover-desktop.webp",
+    "editorialMobile": "/covers/soy-altar-cover-mobile.webp",
     "shareCoverSource": "https://soyaltar.com/fotos/soy-altar-compartir.jpg",
     "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/"
   },

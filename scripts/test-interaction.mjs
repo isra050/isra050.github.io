@@ -1,6 +1,8 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+const coversReady=existsSync('dist/covers/soy-altar-cover-desktop.webp')&&existsSync('dist/covers/soy-altar-cover-mobile.webp');
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit'});
 const root='http://127.0.0.1:4321';
 let browser;
@@ -16,7 +18,7 @@ try {
   assert.deepEqual(await page.locator('.sheet').evaluateAll(els=>els.map(e=>e.dataset.project)),['soy-altar','edufinance','desloque-party']);
   assert.equal(await soy.getAttribute('href'),'/proyectos/soy-altar/');
   assert.equal(await soy.getAttribute('target'),null);
-  assert.equal(await soy.locator('img').getAttribute('src'),'/projects/soy-altar-share.jpg');
+  assert.equal(await soy.locator('img').getAttribute('src'),coversReady?'/covers/soy-altar-cover-desktop.webp':'/projects/soy-altar-share.jpg');
   assert.equal(await page.locator('.sheet video,.instagram-feature').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on home');
   if(await page.locator('.press-track').evaluate(el=>el.classList.contains('press-active'))){
@@ -25,6 +27,11 @@ try {
    await page.waitForTimeout(500);assert.match(await page.locator('#press-count').innerText(),/01 \/ 03/);assert.equal(await page.locator('.sheet.current').count(),1);
    for(let n=2;n<=3;n++){await page.locator('#press-next').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 03'));assert.equal(await page.locator('.sheet.current').count(),1)}
    for(let n=2;n>=1;n--){await page.locator('#press-prev').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 03'))}
+  }
+  if(coversReady){
+   const art=soy.locator('.editorial-cover');const expected=await art.evaluate(el=>el.clientWidth/el.clientHeight<Math.SQRT2?'mobile':'desktop');
+   await page.waitForFunction(expected=>{const im=document.querySelector('.editorial-cover img');return im?.complete&&im.naturalWidth>0&&im.currentSrc.endsWith('soy-altar-cover-'+expected+'.webp')},expected);
+   assert.equal(await art.locator('img').evaluate(im=>getComputedStyle(im).objectFit),'contain');
   }
   await Promise.all([page.waitForURL(root+'/proyectos/soy-altar/'),soy.locator('.site-cover').click()]);
   assert.match(await page.locator('h1').innerText(),/Soy Altar/);
