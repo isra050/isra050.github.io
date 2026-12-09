@@ -1,7 +1,7 @@
 name: Astro migration check
 on:
   push:
-    branches: [galicia-studio-astro, galicia-studio-refinement, galicia-project-cases]
+    branches: [galicia-studio-astro, galicia-studio-refinement, galicia-project-cases, galicia-responsive-covers]
   pull_request:
     branches: [main]
 permissions:

@@ -5,11 +5,18 @@ interface Props {project:Project;index:number;lang:Locale}
 const {project,index,lang}=Astro.props;
 const number=String(index+1).padStart(2,'0');
 const en=lang==='en';
+const editorial=!!(project.editorialDesktop&&project.editorialMobile&&existsSync('public'+project.editorialDesktop)&&existsSync('public'+project.editorialMobile));
 const cover=project.shareCover?(existsSync('public'+project.shareCover)?project.shareCover:project.shareCoverSource):null;
 ---
 <a class="project-card sheet" data-project={project.slug} href={projectPath(project.slug,lang)} aria-label={(en?'View project: ':'Ver proyecto: ')+project.name}>
-<div class:list={['art','site-cover',{'share-cover':!!cover}]}>
-{cover?<img src={cover} alt={en?'Official link preview for Soy Altar':'Imagen oficial para compartir enlaces de Soy Altar'} loading={index===0?'eager':'lazy'} decoding="async"/>:<div class="cover-pending"><span class="micro">{number} / {en?'SELECTED PROJECT':'PROYECTO SELECCIONADO'}</span><span class="cover-domain">{project.name}</span><span class="micro">{project.status[lang]}</span></div>}
+<div class:list={['art','site-cover',{'share-cover':!!cover,'editorial-cover':editorial}]}>
+{editorial?<picture data-editorial-cover><source media="(max-width:1000px)" srcset={project.editorialMobile}/><img src={project.editorialDesktop} alt={en?'Soy Altar editorial project cover':'Portada editorial del proyecto Soy Altar'} width="1600" height="800" loading={index===0?'eager':'lazy'} decoding="async"/></picture>:cover?<img src={cover} alt={en?'Official link preview for Soy Altar':'Imagen oficial para compartir enlaces de Soy Altar'} loading={index===0?'eager':'lazy'} decoding="async"/>:<div class="cover-pending"><span class="micro">{number} / {en?'SELECTED PROJECT':'PROYECTO SELECCIONADO'}</span><span class="cover-domain">{project.name}</span><span class="micro">{project.status[lang]}</span></div>}
 </div>
 <div class="project-info"><div><span class="micro status">{project.status[lang]} / {number}</span><h3>{project.name}</h3><span class="micro">{project.category[lang]}</span><p>{project.description[lang]}</p><span class="sheet-view micro">{en?'View project':'Ver proyecto'} ↗</span></div><span class="arrow" aria-hidden="true">↗</span></div>
 </a>
+
+<script>
+// Select by the artwork area's actual layout dimensions, not the transformed sheet.
+const observer=new ResizeObserver(entries=>{for(const entry of entries){const source=entry.target.querySelector('source');if(!source||!entry.contentRect.height)continue;const media=entry.contentRect.width/entry.contentRect.height<Math.SQRT2?'all':'not all';if(source.media!==media)source.media=media;}});
+document.querySelectorAll('.editorial-cover').forEach(el=>observer.observe(el));
+</script>
