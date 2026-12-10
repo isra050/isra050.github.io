@@ -6,6 +6,22 @@ const coversReady=existsSync('dist/covers/soy-altar-cover-desktop.webp')&&exists
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit'});
 const root='http://127.0.0.1:4321';
 let browser;
+async function verifyContact(page, lang) {
+ const section=page.locator('#contact');
+ const email=section.getByRole('link',{name:'Email ↗',exact:true});
+ assert.equal(await email.getAttribute('href'),'mailto:isdgl05@gmail.com');
+ assert.equal(await section.locator('.contact-links [data-channel="whatsapp"],.contact-links [data-channel="meeting"]').count(),0);
+ const name=section.locator('input[name="name"]');
+ await section.getByRole('button',{name:lang==='es'?/^Formulario/:/^Contact form/}).click();
+ assert(await name.evaluate(el=>document.activeElement===el));
+ await name.fill('Prueba de contacto');
+ await section.locator('input[name="email"]').fill('prueba@example.invalid');
+ await section.locator('textarea').fill('Prueba local, sin enviar correo');
+ await section.locator('button[type="submit"]').click();
+ assert.match(await section.locator('#form-note').innerText(),lang==='es'?/No se ha enviado/:/has not been sent/);
+ assert(await section.locator('#copy-msg').isVisible());
+}
+
 try {
  for(let i=0;i<50;i++){try{if((await fetch(root)).ok)break}catch{}await new Promise(r=>setTimeout(r,250))}
  browser=await chromium.launch();
@@ -44,6 +60,7 @@ try {
   assert.equal(await page.locator('.case-promo').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
   assert.equal(await page.locator('.case-promo').getAttribute('target'),'_blank');
   assert.equal(await page.locator('script[src="https://www.instagram.com/embed.js"]').count(),0);
+  if(width===1440||width===390){await page.goto(root+'/#contact');await verifyContact(page,'es')}
   assert.deepEqual(errors,[]);await page.close();console.log('Passed home + internal case:',width,height);
  }
  const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:390,height:844}});
@@ -51,6 +68,7 @@ try {
  await page.locator('.sheet[data-project="soy-altar"]').click();await page.waitForURL(root+'/en/projects/soy-altar/');
  assert.equal(await page.locator('.lang a').first().getAttribute('href'),'/proyectos/soy-altar/');
  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://isra050.github.io/en/projects/soy-altar/');
+ await page.goto(root+'/en/#contact');await verifyContact(page,'en');
  for(const slug of ['edufinance','desloque-party']){await page.goto(root+'/proyectos/'+slug+'/');assert.equal(await page.locator('.project-case h1').count(),1)}
  await page.close();
 }finally{await browser?.close();server.kill()}
