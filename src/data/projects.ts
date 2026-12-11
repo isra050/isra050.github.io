@@ -1,6 +1,6 @@
 export type Locale = 'es' | 'en';
 type Localized = Record<Locale, string>;
-export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; editorialDesktop?: string; editorialMobile?: string; instagramPost?: string | null; featured: boolean; category: Localized; description: Localized; status: Localized }
+export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; editorialDesktop?: string; editorialMobile?: string; instagramPost?: string | null; reelCover?: string; featured: boolean; category: Localized; description: Localized; status: Localized }
 // Use only authentic screenshots. Set instagramPost to the exact public post/reel permalink.
 export const projects: Project[] = [
   {
@@ -26,11 +26,13 @@ export const projects: Project[] = [
     "editorialDesktop": "/covers/soy-altar-cover-desktop.webp",
     "editorialMobile": "/covers/soy-altar-cover-mobile.webp",
     "shareCoverSource": "https://soyaltar.com/fotos/soy-altar-compartir.jpg",
-    "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/"
+    "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/",
+    "reelCover": "/projects/soy-altar-reel.webp"
   },
   {
     "slug": "constructora-ld",
     "instagramPost": "https://www.instagram.com/reel/Dgy0_5ZARJY/",
+    "reelCover": "/projects/constructora-ld-reel.webp",
     "name": "Constructora LD",
     "url": "https://constructorald.com",
     "cover": "/projects/constructora-ld-desktop.png",
