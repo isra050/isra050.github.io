@@ -30,6 +30,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "constructora-ld",
+    "instagramPost": "https://www.instagram.com/reel/Dgy0_5ZARJY/",
     "name": "Constructora LD",
     "url": "https://constructorald.com",
     "cover": "/projects/constructora-ld-desktop.png",
