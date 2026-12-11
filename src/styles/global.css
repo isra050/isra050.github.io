@@ -123,3 +123,18 @@ html,body{background-color:#faf2e6;color:#151512}
 
 /* Two direct project actions, no embedded media or player. */
 .case-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.case-actions .cta{justify-content:space-between;max-width:100%}@media(max-width:400px){.case-actions{align-items:stretch;flex-direction:column}.case-actions .cta{width:100%}}
+
+/* Local Reel preview: no third-party scripts, no autoplay or layout shift. */
+.reel-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(20px,5vw,76px);align-items:center;padding:12px 0 28px}
+.reel-intro p{max-width:35ch;line-height:1.55;margin:16px 0}
+.reel-preview{display:block;min-width:0;border:1px solid var(--ink);transition:transform .2s;max-width:360px;width:100%;justify-self:center}
+.reel-poster{position:relative;aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:space-between;gap:16px;overflow:hidden;background:var(--paper);padding:clamp(16px,3vw,28px)}
+.reel-brand,.reel-domain{border-bottom:1px solid var(--ink);padding-bottom:9px;overflow-wrap:anywhere}
+.reel-poster strong{font-size:clamp(32px,5vw,49px);line-height:.88;letter-spacing:-.075em;overflow-wrap:anywhere}
+.reel-poster strong span{color:var(--sage)}
+.reel-poster img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain;background:#151512;border:1px solid var(--ink)}
+.reel-play{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--paper);border:2px solid var(--paper);box-shadow:0 2px 12px #0004}
+.reel-play svg{margin-left:3px}
+.reel-caption{display:flex;justify-content:space-between;padding:12px 16px;background:var(--ink);color:var(--paper);font:600 12px var(--mono)}
+.reel-preview:hover .reel-play,.reel-preview:focus-visible .reel-play{background:var(--sage);color:var(--ink)}
+@media(max-width:700px){.reel-layout{grid-template-columns:1fr}.reel-preview{max-width:300px}.reel-poster strong{font-size:38px}}
