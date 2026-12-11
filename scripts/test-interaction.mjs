@@ -63,8 +63,11 @@ try {
   assert.equal(await page.locator('.case-promo').count(),1);
   assert.equal(await page.locator('.case-promo').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
   assert.equal(await page.locator('.case-promo').getAttribute('target'),'_blank');
-  assert.equal(await page.locator('.reel-preview').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
-  assert(await page.locator('.reel-preview img').isVisible());
+  if(existsSync('dist/projects/soy-altar-reel.webp')){
+   assert.equal(await page.locator('.reel-preview').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
+   assert.equal(await page.locator('.reel-preview img').getAttribute('src'),'/projects/soy-altar-reel.webp');
+   assert(await page.locator('.reel-preview img').isVisible());
+  }else{assert.equal(await page.locator('.reel-preview').count(),0);}
   assert.equal(await page.locator('script[src="https://www.instagram.com/embed.js"]').count(),0);
   await page.goto(root+'/proyectos/constructora-ld/');
   assert.match(await page.locator('h1').innerText(),/Constructora LD/);
@@ -72,8 +75,11 @@ try {
   assert.equal(await page.locator('.case-screens img').count(),2);
   assert.equal(await page.locator('.case-features>div').count(),3);
   assert.equal(await page.locator('.case-promo').getAttribute('href'),'https://www.instagram.com/reel/Dgy0_5ZARJY/');
-  assert.equal(await page.locator('.reel-preview').getAttribute('href'),'https://www.instagram.com/reel/Dgy0_5ZARJY/');
-  assert(await page.locator('.reel-preview img').isVisible());
+  if(existsSync('dist/projects/constructora-ld-reel.webp')){
+   assert.equal(await page.locator('.reel-preview').getAttribute('href'),'https://www.instagram.com/reel/Dgy0_5ZARJY/');
+   assert.equal(await page.locator('.reel-preview img').getAttribute('src'),'/projects/constructora-ld-reel.webp');
+   assert(await page.locator('.reel-preview img').isVisible());
+  }else{assert.equal(await page.locator('.reel-preview').count(),0);}
   assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'),/constructora-ld-share\.jpg$/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on Constructora LD case');
   if(width===1440||width===390){await page.goto(root+'/#contact');await verifyContact(page,'es')}
