@@ -22,3 +22,6 @@ Home cards link to localized internal case pages in the same tab. Soy Altar's co
 
 ### Current Soy Altar presentation
 The case study keeps authentic desktop/mobile screenshots and the official share photo. The generated walkthrough videos and Instagram embed have been removed; a single promotional-video link opens the original Reel in a new tab. The capture workflow no longer requires FFmpeg.
+
+## Constructora LD and contact
+Constructora LD is now the second featured website, after Soy Altar. The case uses the same internal case structure and localized routes; it is the corporate website, not the separate ERP. The existing capture command also captures the published Constructora LD site and builds responsive covers from its official OG photograph without cropping. The promotional-video button is rendered only when its exact public Reel URL is supplied. Contact prepares an email draft for the existing direct email address; the visitor must send it in their own email app. No backend submission is claimed.
