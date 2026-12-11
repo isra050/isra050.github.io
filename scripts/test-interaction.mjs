@@ -20,6 +20,10 @@ async function verifyContact(page, lang) {
  await section.locator('button[type="submit"]').click();
  assert.match(await section.locator('#form-note').innerText(),lang==='es'?/No se ha enviado/:/has not been sent/);
  assert(await section.locator('#copy-msg').isVisible());
+ assert(await section.locator('#open-email').isVisible());
+ const draft=await section.locator('#open-email').getAttribute('href');
+ assert(draft.startsWith('mailto:isdgl05@gmail.com?subject='));
+ assert(decodeURIComponent(draft).includes('Prueba local, sin enviar correo'));
 }
 
 try {
@@ -30,8 +34,8 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(root);await page.waitForTimeout(250);
   const soy=page.locator('.sheet[data-project="soy-altar"]');
-  assert.equal(await page.locator('.sheet').count(),3);
-  assert.deepEqual(await page.locator('.sheet').evaluateAll(els=>els.map(e=>e.dataset.project)),['soy-altar','edufinance','desloque-party']);
+  assert.equal(await page.locator('.sheet').count(),4);
+  assert.deepEqual(await page.locator('.sheet').evaluateAll(els=>els.map(e=>e.dataset.project)),['soy-altar','constructora-ld','edufinance','desloque-party']);
   assert.equal(await soy.getAttribute('href'),'/proyectos/soy-altar/');
   assert.equal(await soy.getAttribute('target'),null);
   assert.equal(await soy.locator('img').getAttribute('src'),coversReady?'/covers/soy-altar-cover-desktop.webp':'/projects/soy-altar-share.jpg');
@@ -40,9 +44,9 @@ try {
   if(await page.locator('.press-track').evaluate(el=>el.classList.contains('press-active'))){
    const mobile=width<=760;
    await page.evaluate(()=>{const t=document.querySelector('.press-track'),s=t.querySelector('.press-stage'),m=t.querySelector('.mobile-start'),header=document.querySelector('.header'),top=header.offsetHeight+5;const start=(innerWidth<=760?m.getBoundingClientRect().top:t.getBoundingClientRect().top-15)+scrollY-top;const step=innerWidth<=760?Math.max(245,Math.round(s.offsetHeight*.52)):Math.max(300,Math.round(innerHeight*.62));window.scrollTo({top:start+step,behavior:'instant'})});
-   await page.waitForTimeout(500);assert.match(await page.locator('#press-count').innerText(),/01 \/ 03/);assert.equal(await page.locator('.sheet.current').count(),1);
-   for(let n=2;n<=3;n++){await page.locator('#press-next').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 03'));assert.equal(await page.locator('.sheet.current').count(),1)}
-   for(let n=2;n>=1;n--){await page.locator('#press-prev').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 03'))}
+   await page.waitForTimeout(500);assert.match(await page.locator('#press-count').innerText(),/01 \/ 04/);assert.equal(await page.locator('.sheet.current').count(),1);
+   for(let n=2;n<=4;n++){await page.locator('#press-next').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 04'));assert.equal(await page.locator('.sheet.current').count(),1)}
+   for(let n=3;n>=1;n--){await page.locator('#press-prev').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 04'))}
   }
   if(coversReady){
    const art=soy.locator('.editorial-cover');const expected=await art.evaluate(el=>el.clientWidth/el.clientHeight<Math.SQRT2?'mobile':'desktop');
@@ -59,15 +63,37 @@ try {
   assert.equal(await page.locator('.case-promo').count(),1);
   assert.equal(await page.locator('.case-promo').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
   assert.equal(await page.locator('.case-promo').getAttribute('target'),'_blank');
+  if(existsSync('dist/projects/soy-altar-reel.webp')){
+   assert.equal(await page.locator('.reel-preview').getAttribute('href'),'https://www.instagram.com/reel/Dgp64BkPayx/');
+   assert.equal(await page.locator('.reel-preview img').getAttribute('src'),'/projects/soy-altar-reel.webp');
+   assert(await page.locator('.reel-preview img').isVisible());
+  }else{assert.equal(await page.locator('.reel-preview').count(),0);}
   assert.equal(await page.locator('script[src="https://www.instagram.com/embed.js"]').count(),0);
+  await page.goto(root+'/proyectos/constructora-ld/');
+  assert.match(await page.locator('h1').innerText(),/Constructora LD/);
+  assert.equal(await page.locator('.case-visit').getAttribute('href'),'https://constructorald.com');
+  assert.equal(await page.locator('.case-screens img').count(),2);
+  assert.equal(await page.locator('.case-features>div').count(),3);
+  assert.equal(await page.locator('.case-promo').getAttribute('href'),'https://www.instagram.com/reel/Dgy0_5ZARJY/');
+  if(existsSync('dist/projects/constructora-ld-reel.webp')){
+   assert.equal(await page.locator('.reel-preview').getAttribute('href'),'https://www.instagram.com/reel/Dgy0_5ZARJY/');
+   assert.equal(await page.locator('.reel-preview img').getAttribute('src'),'/projects/constructora-ld-reel.webp');
+   assert(await page.locator('.reel-preview img').isVisible());
+  }else{assert.equal(await page.locator('.reel-preview').count(),0);}
+  assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'),/constructora-ld-share\.jpg$/);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on Constructora LD case');
   if(width===1440||width===390){await page.goto(root+'/#contact');await verifyContact(page,'es')}
   assert.deepEqual(errors,[]);await page.close();console.log('Passed home + internal case:',width,height);
  }
  const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:390,height:844}});
- await page.goto(root+'/en/');assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.press-active').count(),0);assert.equal(await page.locator('.sheet:visible').count(),3);
+ await page.goto(root+'/en/');assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.press-active').count(),0);assert.equal(await page.locator('.sheet:visible').count(),4);
  await page.locator('.sheet[data-project="soy-altar"]').click();await page.waitForURL(root+'/en/projects/soy-altar/');
  assert.equal(await page.locator('.lang a').first().getAttribute('href'),'/proyectos/soy-altar/');
  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://isra050.github.io/en/projects/soy-altar/');
+ await page.goto(root+'/en/projects/constructora-ld/');
+ assert.equal(await page.locator('.lang a').first().getAttribute('href'),'/proyectos/constructora-ld/');
+ assert.match(await page.locator('h1').innerText(),/Constructora LD/);
+ assert.equal(await page.locator('.case-screens img').count(),2);
  await page.goto(root+'/en/#contact');await verifyContact(page,'en');
  for(const slug of ['edufinance','desloque-party']){await page.goto(root+'/proyectos/'+slug+'/');assert.equal(await page.locator('.project-case h1').count(),1)}
  await page.close();

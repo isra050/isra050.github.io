@@ -123,3 +123,14 @@ html,body{background-color:#faf2e6;color:#151512}
 
 /* Two direct project actions, no embedded media or player. */
 .case-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.case-actions .cta{justify-content:space-between;max-width:100%}@media(max-width:400px){.case-actions{align-items:stretch;flex-direction:column}.case-actions .cta{width:100%}}
+
+/* Original Reel cover, like a social feed thumbnail. */
+.reel-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(20px,5vw,76px);align-items:center;padding:12px 0 28px}
+.reel-preview{display:block;min-width:0;border:1px solid var(--ink);max-width:320px;width:100%;justify-self:center}
+.reel-poster{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--paper)}
+.reel-poster img{display:block;width:100%;height:100%;object-fit:contain}
+.reel-play{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#151512d9;color:#fff}
+.reel-play svg{margin-left:3px;width:19px;height:19px}
+.reel-caption{display:flex;justify-content:space-between;padding:12px 16px;background:var(--ink);color:var(--paper);font:600 12px var(--mono)}
+.reel-preview:hover .reel-play,.reel-preview:focus-visible .reel-play{background:var(--sage);color:var(--ink)}
+@media(max-width:700px){.reel-layout{grid-template-columns:1fr}.reel-preview{max-width:300px}}

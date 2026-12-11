@@ -1,6 +1,6 @@
 export type Locale = 'es' | 'en';
 type Localized = Record<Locale, string>;
-export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; editorialDesktop?: string; editorialMobile?: string; instagramPost?: string | null; featured: boolean; category: Localized; description: Localized; status: Localized }
+export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; editorialDesktop?: string; editorialMobile?: string; instagramPost?: string | null; reelCover?: string; featured: boolean; category: Localized; description: Localized; status: Localized }
 // Use only authentic screenshots. Set instagramPost to the exact public post/reel permalink.
 export const projects: Project[] = [
   {
@@ -26,7 +26,25 @@ export const projects: Project[] = [
     "editorialDesktop": "/covers/soy-altar-cover-desktop.webp",
     "editorialMobile": "/covers/soy-altar-cover-mobile.webp",
     "shareCoverSource": "https://soyaltar.com/fotos/soy-altar-compartir.jpg",
-    "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/"
+    "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/",
+    "reelCover": "/projects/soy-altar-reel.webp"
+  },
+  {
+    "slug": "constructora-ld",
+    "instagramPost": "https://www.instagram.com/reel/Dgy0_5ZARJY/",
+    "reelCover": "/projects/constructora-ld-reel.webp",
+    "name": "Constructora LD",
+    "url": "https://constructorald.com",
+    "cover": "/projects/constructora-ld-desktop.png",
+    "mobileCover": "/projects/constructora-ld-mobile.png",
+    "shareCover": "/projects/constructora-ld-share.jpg",
+    "shareCoverSource": "https://constructorald.com/social/constructora-ld-v1.jpg",
+    "editorialDesktop": "/covers/constructora-ld-cover-desktop.webp",
+    "editorialMobile": "/covers/constructora-ld-cover-mobile.webp",
+    "featured": true,
+    "category": {"es":"Sitio web · Construcción","en":"Website · Construction"},
+    "description": {"es":"Una presencia corporativa que reúne los servicios, la trayectoria y las obras de Constructora LD en un sitio web propio.","en":"A corporate website bringing Constructora LD’s services, company profile and projects together under its own domain."},
+    "status": {"es":"Publicado","en":"Live"}
   },
   {
     "slug": "edufinance",
@@ -65,26 +83,8 @@ export const projects: Project[] = [
       "es": "Web en preparación",
       "en": "Website in preparation"
     }
-  },
-  {
-    "slug": "ld-constructora",
-    "name": "LD Constructora",
-    "url": null,
-    "cover": null,
-    "featured": false,
-    "category": {
-      "es": "Software · Construcción",
-      "en": "Software · Construction"
-    },
-    "description": {
-      "es": "Soluciones digitales para el sector de la construcción.",
-      "en": "Digital solutions for the construction industry."
-    },
-    "status": {
-      "es": "En desarrollo",
-      "en": "In development"
-    }
   }
+
 ];
 export const featuredProjects = projects.filter(p => p.featured);
 
