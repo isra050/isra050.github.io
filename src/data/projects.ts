@@ -29,6 +29,21 @@ export const projects: Project[] = [
     "instagramPost": "https://www.instagram.com/reel/Dgp64BkPayx/"
   },
   {
+    "slug": "constructora-ld",
+    "name": "Constructora LD",
+    "url": "https://constructorald.com",
+    "cover": "/projects/constructora-ld-desktop.png",
+    "mobileCover": "/projects/constructora-ld-mobile.png",
+    "shareCover": "/projects/constructora-ld-share.jpg",
+    "shareCoverSource": "https://constructorald.com/social/constructora-ld-v1.jpg",
+    "editorialDesktop": "/covers/constructora-ld-cover-desktop.webp",
+    "editorialMobile": "/covers/constructora-ld-cover-mobile.webp",
+    "featured": true,
+    "category": {"es":"Sitio web · Construcción","en":"Website · Construction"},
+    "description": {"es":"Una presencia corporativa que reúne los servicios, la trayectoria y las obras de Constructora LD en un sitio web propio.","en":"A corporate website bringing Constructora LD’s services, company profile and projects together under its own domain."},
+    "status": {"es":"Publicado","en":"Live"}
+  },
+  {
     "slug": "edufinance",
     "name": "EduFinance",
     "url": "https://edufinance.online",
@@ -65,26 +80,8 @@ export const projects: Project[] = [
       "es": "Web en preparación",
       "en": "Website in preparation"
     }
-  },
-  {
-    "slug": "ld-constructora",
-    "name": "LD Constructora",
-    "url": null,
-    "cover": null,
-    "featured": false,
-    "category": {
-      "es": "Software · Construcción",
-      "en": "Software · Construction"
-    },
-    "description": {
-      "es": "Soluciones digitales para el sector de la construcción.",
-      "en": "Digital solutions for the construction industry."
-    },
-    "status": {
-      "es": "En desarrollo",
-      "en": "In development"
-    }
   }
+
 ];
 export const featuredProjects = projects.filter(p => p.featured);
 
