@@ -20,6 +20,10 @@ async function verifyContact(page, lang) {
  await section.locator('button[type="submit"]').click();
  assert.match(await section.locator('#form-note').innerText(),lang==='es'?/No se ha enviado/:/has not been sent/);
  assert(await section.locator('#copy-msg').isVisible());
+ assert(await section.locator('#open-email').isVisible());
+ const draft=await section.locator('#open-email').getAttribute('href');
+ assert(draft.startsWith('mailto:isdgl05@gmail.com?subject='));
+ assert(decodeURIComponent(draft).includes('Prueba local, sin enviar correo'));
 }
 
 try {
