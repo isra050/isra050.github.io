@@ -1,2 +1,2 @@
 import {defineConfig} from 'astro/config';
-export default defineConfig({site:'https://isra050.github.io',output:'static',trailingSlash:'always'});
+export default defineConfig({site:'https://galiciastudio.com',output:'static',trailingSlash:'always'});

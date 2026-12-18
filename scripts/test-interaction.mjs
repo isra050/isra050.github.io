@@ -9,7 +9,7 @@ let browser;
 async function verifyContact(page, lang) {
  const section=page.locator('#contact');
  const email=section.getByRole('link',{name:'Email ↗',exact:true});
- assert.equal(await email.getAttribute('href'),'mailto:isdgl05@gmail.com');
+ assert.equal(await email.getAttribute('href'),'mailto:proyectos@galiciastudio.com');
  assert.equal(await section.locator('.contact-links [data-channel="whatsapp"],.contact-links [data-channel="meeting"]').count(),0);
  const name=section.locator('input[name="name"]');
  await section.getByRole('button',{name:lang==='es'?/^Formulario/:/^Contact form/}).click();
@@ -22,7 +22,7 @@ async function verifyContact(page, lang) {
  assert(await section.locator('#copy-msg').isVisible());
  assert(await section.locator('#open-email').isVisible());
  const draft=await section.locator('#open-email').getAttribute('href');
- assert(draft.startsWith('mailto:isdgl05@gmail.com?subject='));
+ assert(draft.startsWith('mailto:proyectos@galiciastudio.com?subject='));
  assert(decodeURIComponent(draft).includes('Prueba local, sin enviar correo'));
 }
 
@@ -89,7 +89,7 @@ try {
  await page.goto(root+'/en/');assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.press-active').count(),0);assert.equal(await page.locator('.sheet:visible').count(),4);
  await page.locator('.sheet[data-project="soy-altar"]').click();await page.waitForURL(root+'/en/projects/soy-altar/');
  assert.equal(await page.locator('.lang a').first().getAttribute('href'),'/proyectos/soy-altar/');
- assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://isra050.github.io/en/projects/soy-altar/');
+ assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://galiciastudio.com/en/projects/soy-altar/');
  await page.goto(root+'/en/projects/constructora-ld/');
  assert.equal(await page.locator('.lang a').first().getAttribute('href'),'/proyectos/constructora-ld/');
  assert.match(await page.locator('h1').innerText(),/Constructora LD/);

@@ -6,7 +6,7 @@ interface Props {lang:'es'|'en'; pageTitle?:string; pageDescription?:string; esP
 const {lang,pageTitle,pageDescription,esPath='/',enPath='/en/',socialImage}=Astro.props;
 const title=pageTitle||(lang==='es'?'Galicia Studio — Diseño y tecnología | Israel Galicia':'Galicia Studio — Design and technology | Israel Galicia');
 const description=pageDescription||(lang==='es'?'Estudio digital independiente de Israel Galicia. Diseño web, software a medida y experiencias digitales desde Venezuela.':'Independent digital studio by Israel Galicia. Web design, custom software and digital experiences from Venezuela.');
-const root=Astro.site||new URL('https://isra050.github.io');
+const root=Astro.site||new URL('https://galiciastudio.com');
 const canonical=new URL(lang==='en'?enPath:esPath,root);
 const shareImage=new URL(socialImage||'/brand/og-galicia.png',root);
 const shareAlt=socialImage?title:'Galicia Studio — logotipo';
