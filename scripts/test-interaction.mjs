@@ -10,7 +10,12 @@ async function verifyContact(page, lang) {
  const section=page.locator('#contact');
  const email=section.getByRole('link',{name:'Email ↗',exact:true});
  assert.equal(await email.getAttribute('href'),'mailto:proyectos@galiciastudio.com');
- assert.equal(await section.locator('.contact-links [data-channel="whatsapp"],.contact-links [data-channel="meeting"]').count(),0);
+ assert.equal(await section.getByRole('link',{name:'WhatsApp',exact:true}).getAttribute('href'),'https://wa.me/584221118407');
+ assert.equal(await section.getByRole('link',{name:'Instagram',exact:true}).getAttribute('href'),'https://www.instagram.com/galiciastud.io/');
+ assert.equal(await page.locator('.social-float-whatsapp').getAttribute('href'),'https://wa.me/584221118407');
+ assert.equal(await page.locator('.social-float-instagram').getAttribute('href'),'https://www.instagram.com/galiciastud.io/');
+ assert(await page.locator('.social-float-whatsapp').isVisible());
+ assert(await page.locator('.social-float-instagram').isVisible());
  const name=section.locator('input[name="name"]');
  await section.getByRole('button',{name:lang==='es'?/^Formulario/:/^Contact form/}).click();
  assert(await name.evaluate(el=>document.activeElement===el));
