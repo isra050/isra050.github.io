@@ -28,26 +28,56 @@ const narrowTracks=[
  [.115,.87,.082,-.68,.14,.14],[.98,.65,.043,2.14,.04,.7],[.44,.91,.051,1.1,.45,.92]
 ];
 const sequence=[.02,.15,.05,.12,.09,.18,0];
-// Paint servers leave the outlines and their animation untouched.
-const painted=document.documentElement.hasAttribute('data-samsung');
-const ink=painted?'url(#gs-ink) #101010':'#101010',gold=painted?'url(#gs-gold) #ffda00':'#ffda00';
+const ink='#101010',gold='#ffda00';
 const cursor={x:0,y:0,until:0,touch:false};
 const NS='http://www.w3.org/2000/svg';
-if(painted){
- const defs=document.createElementNS(NS,'defs');
- for(const [id,color] of [['gs-ink','#101010'],['gs-gold','#ffda00']]){
-   const gradient=document.createElementNS(NS,'linearGradient');
-   gradient.id=id;
-   gradient.setAttribute('gradientUnits','userSpaceOnUse');
-   for(const offset of ['0','1']){
-     const stop=document.createElementNS(NS,'stop');
-     stop.setAttribute('stop-color',color);
-     stop.setAttribute('offset',offset);
-     gradient.append(stop);
-   }
-   defs.append(gradient);
+
+// Samsung Internet also recolors inline SVG gradients. Use a transparent
+// canvas for the same projected paths, never a second animation timeline.
+const samsung=document.documentElement.hasAttribute('data-samsung');
+const normalContrast=matchMedia('screen and (forced-colors:none) and (prefers-contrast:no-preference)');
+let ctx=null,basePath=null;
+function fitSurface(){
+ const active=samsung&&normalContrast.matches&&window.Path2D&&Path2D.prototype.addPath&&window.DOMMatrix;
+ if(!active){
+   if(ctx){ctx.canvas.remove();ctx=null;svg.style.removeProperty('display')}
+   return
  }
- svg.append(defs);
+ if(!ctx){
+   const canvas=document.createElement('canvas');
+   ctx=canvas.getContext('2d');
+   if(!ctx)return;
+   basePath=new Path2D(outline);
+   canvas.className='plates';
+   canvas.setAttribute('aria-hidden','true');
+   canvas.style.position='absolute';
+   canvas.style.maxWidth='none';
+   wrap.append(canvas);
+   svg.style.display='none';
+ }
+ // Limit the backing store on high-DPI devices. The origin stays at the
+ // center of #sculpture so the CSS intro, scroll translation and drag agree.
+ const canvas=ctx.canvas,W=screenW,H=viewport;
+ const scale=Math.min(devicePixelRatio||1,2,Math.sqrt(3200000/(W*H)));
+ const w=Math.ceil(W*scale),h=Math.ceil(H*scale);
+ if(canvas.width!==w)canvas.width=w;
+ if(canvas.height!==h)canvas.height=h;
+ Object.assign(canvas.style,{width:W+'px',height:H+'px',left:'calc(50% - '+startX+'px)',
+   top:'calc(50% - '+startY+'px)',transformOrigin:startX+'px '+startY+'px'});
+ ctx.setTransform(w/W,0,0,h/H,startX*w/W,startY*h/H);
+}
+function projectedPath(matrix){
+ const path=new Path2D();
+ path.addPath(basePath,new DOMMatrix(matrix));
+ return path
+}
+function paintPath(path,fill,stroke,lineWidth,alpha,wall=false){
+ ctx.globalAlpha=alpha;
+ ctx.lineJoin=wall?'round':'miter';
+ ctx.lineWidth=lineWidth;
+ if(fill){ctx.fillStyle=fill;ctx.fill(path,wall?'nonzero':'evenodd')}
+ ctx.strokeStyle=stroke;
+ ctx.stroke(path)
 }
 function pathIn(parent,type,d){
  const path=document.createElementNS(NS,'path');
@@ -68,19 +98,25 @@ const layers=tracks.map(()=>{
 });
 // Project the visible walls of each arm, in the direction of its local normal.
 function walls(star,a,b,c,d,x,y,nx,ny,color,alpha){
- const edge=star.edge;
  if(alpha<=.01||Math.abs(nx)+Math.abs(ny)<.5){
-   edge.style.opacity=0;return
+   if(ctx)star.wall=null;
+   else star.edge.style.opacity=0;
+   return
  }
  const point=(u,v)=>Math.round(u*10)/10+','+Math.round(v*10)/10;
- let shape='';
+ let shape=ctx?new Path2D():'';
  for(let j=0;j<corners.length;j++){
    const [u,v]=corners[j], [r,s]=corners[(j+1)%corners.length];
    const X=a*u+c*v+x,Y=b*u+d*v+y;
    const R=a*r+c*s+x,T=b*r+d*s+y;
    if((R-X)*ny-(T-Y)*nx>=0)continue;
-   shape+='M'+point(X,Y)+'L'+point(R,T)+'L'+point(R+nx,T+ny)+'L'+point(X+nx,Y+ny)+'Z';
+   if(ctx){
+     shape.moveTo(X,Y);shape.lineTo(R,T);shape.lineTo(R+nx,T+ny);shape.lineTo(X+nx,Y+ny);
+     shape.closePath();
+   }else shape+='M'+point(X,Y)+'L'+point(R,T)+'L'+point(R+nx,T+ny)+'L'+point(X+nx,Y+ny)+'Z';
  }
+ if(ctx){star.wall=shape;return}
+ const edge=star.edge;
  edge.setAttribute('d',shape);
  edge.style.stroke=edge.style.fill=color;edge.style.opacity=alpha;
 }
@@ -98,9 +134,13 @@ function trace(star,pose,time,stroke,opacity){
    const e=traces[i],age=(i+1)*.092;
    while(k<history.length&&time-history[k].time<age)k++;
    const prev=history[k];
-   if(!prev){e.style.opacity=0;continue}
-   e.setAttribute('transform',prev.pose);e.style.stroke=stroke;
-   e.style.opacity=Math.min(prev.opacity,opacity)*[.41,.24,.115][i];
+   if(!prev){if(!ctx)e.style.opacity=0;continue}
+   const alpha=Math.min(prev.opacity,opacity)*[.41,.24,.115][i];
+   if(ctx)paintPath(prev.pose,null,stroke,1.65,alpha);
+   else {
+     e.setAttribute('transform',prev.pose);e.style.stroke=stroke;
+     e.style.opacity=alpha;
+   }
  }
 }
 const tween=(p,a,b)=>smooth((p-a)/(b-a));
@@ -126,6 +166,7 @@ function avoid(star,x,y,radius,amount,dt,now){
 }
 function draw(time,p,dt,now){
  const desk=cinema.matches,W=screenW,H=viewport,short=Math.min(W,H),portrait=W<H;
+ if(ctx)ctx.clearRect(-startX,-startY,W,H);
  if(reduced.matches)p=0;
  const down=tween(p,.08,.42),wide=tween(p,.24,.565);
  const returning=desk?tween(p,3.27,3.96):0;
@@ -198,8 +239,8 @@ function draw(time,p,dt,now){
    }
    const C=cos(tiltX),S=sin(tiltX),D=cos(tiltY),F=sin(tiltY),U=cos(angle),I=sin(angle);
    const a=D*U*wx,b=(C*I+S*F*U)*wy,c=-D*I*wx,d=(C*U-S*F*I)*wy;
-   const pose='matrix('+[a,b,c,d,x-startX,y-startY].join(' ')+')';
-   el.setAttribute('transform',pose);
+   const matrix=[a,b,c,d,x-startX,y-startY];
+   const pose=ctx?projectedPath(matrix):'matrix('+matrix.join(' ')+')';
    let onLight=light;
    if(!desk){
      const sy=y+offsetY;
@@ -207,9 +248,8 @@ function draw(time,p,dt,now){
    }
    const solid=i===6||i===1&&p>=1.61&&free>.9;
    const inverse=onLight&&free>.7;
-   el.style.fill=solid?gold:ink;
-   el.style.stroke=inverse?ink:gold;
-   el.style.strokeWidth=free>.8?stroke:Math.min(2.5,stroke+.3);
+   const fill=solid?gold:ink,line=inverse?ink:gold;
+   const lineWidth=free>.8?stroke:Math.min(2.5,stroke+.3);
    // Let a passing layer recede into the background near the type.
    let alpha=fade;
    if(!desk&&p>.66){
@@ -223,11 +263,22 @@ function draw(time,p,dt,now){
      alpha*=.1+.9*tween(gap,radius*.6,radius+15)
    }
    if(wx<1)alpha=0;
-   el.style.opacity=alpha;
    const depth=Math.min(12,wx*mix(.055,.215,free));
    const side=inverse?(solid?ink:'#947600'):(solid?'#b28b00':'#826906');
    walls(star,a,b,c,d,x-startX,y-startY,-F*depth,S*D*depth,side,blackout?0:alpha);
-   trace(star,pose,time,inverse?ink:gold,blackout||atRest?0:alpha*tween(free,.12,.8));
+   if(ctx)star.front={pose,fill,line,lineWidth,alpha,side};
+   else {
+     el.setAttribute('transform',pose);
+     el.style.fill=fill;el.style.stroke=line;
+     el.style.strokeWidth=lineWidth;el.style.opacity=alpha;
+   }
+   trace(star,pose,time,line,blackout||atRest?0:alpha*tween(free,.12,.8));
+ }
+ // As in SVG, all echoes sit behind all seven pairs of walls and faces.
+ if(ctx)for(const star of layers){
+   const {pose,fill,line,lineWidth,alpha,side}=star.front;
+   if(star.wall)paintPath(star.wall,side,side,.45,alpha,true);
+   if(alpha>0)paintPath(pose,fill,line,lineWidth,alpha);
  }
 }
 // Original four scenes plus the work in progress. The browser owns all scrolling.
@@ -374,6 +425,7 @@ function measure(){
  stage.style.setProperty('--hero-height',unit+'px');
  startX=wrap.offsetLeft;startY=wrap.offsetTop;
  width=Math.max(1,wrap.clientWidth);
+ if(samsung)fitSurface();
  svg.setAttribute('viewBox',[-width/2,-width/2,width,width].join(' '));
  fitHeadings();
  for(const star of layers)trace(star,'',0,ink,0);
@@ -413,6 +465,7 @@ cinema.addEventListener('change',measure);
 document.addEventListener('visibilitychange',refresh);
 window.addEventListener('pageshow',measure);
 reduced.addEventListener('change',measure);
+if(samsung)normalContrast.addEventListener('change',measure);
 window.addEventListener('viewchange',()=>{
  if(entering)cover(false);
  if(location.hash==='#inicio')played=false;

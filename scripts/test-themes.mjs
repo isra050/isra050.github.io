@@ -63,6 +63,44 @@ export async function verifyThemes(browser, root) {
     await page.locator('.gs-actions .gs-quote').waitFor({state:'visible',timeout:5000});
     assert(await page.locator('.gs-actions .gs-back').isVisible());
     await page.close();
-    console.log('Passed light, dark, graphic fallback and forced colors',width);
+    await verifyStarPaint(browser,root,width,height);
+    console.log('Passed light, dark, graphic fallback, stars and forced colors',width);
   }
+}
+
+// Exercise the Samsung code path on the local preview. Pixel reads check
+// authored colors before browser compositing, not the device's forced theme.
+async function verifyStarPaint(browser,root,width,height){
+  const page=await browser.newPage({viewport:{width,height},hasTouch:width<600,
+    colorScheme:'dark',userAgent:'Local paint regression SamsungBrowser/30.0'});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  try{
+    await page.goto(root);
+    const canvas=page.locator('#sculpture canvas.plates');
+    const svg=page.locator('#sculpture svg.plates');
+    await canvas.waitFor({state:'visible',timeout:5000});
+    assert.equal(await svg.isVisible(),false);
+    if(width<600)await page.locator('.stage.curtain:not(.entering)').waitFor({timeout:8000});
+    await page.waitForFunction(()=>{
+      const c=document.querySelector('#sculpture canvas.plates');
+      const data=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+      let black=0,gold=0;
+      for(let i=0;i<data.length;i+=16){
+        if(data[i+3]!==255)continue;
+        if(data[i]===16&&data[i+1]===16&&data[i+2]===16)black++;
+        if(data[i]===255&&data[i+1]===218&&data[i+2]===0)gold++;
+      }
+      return black>40&&gold>40;
+    },null,{polling:200,timeout:5500});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.emulateMedia({forcedColors:'active'});
+    await svg.waitFor({state:'visible',timeout:3500});
+    assert.equal(await canvas.count(),0);
+    assert.equal(await svg.locator('.face').count(),7);
+    await page.emulateMedia({forcedColors:'none',colorScheme:'light'});
+    await canvas.waitFor({state:'visible',timeout:3500});
+    assert.equal(await canvas.count(),1);
+    assert.deepEqual(errors,[]);
+  }finally{await page.close()}
 }
