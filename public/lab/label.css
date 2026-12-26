@@ -1,0 +1,35 @@
+.gs-back{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:39;display:inline-flex;align-items:center;background:#151512;color:#ffda00;border:1px solid #ffda00;font:700 11px/1.1 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:11px 13px;box-shadow:2px 2px #151512}
+.gs-back:hover,.gs-back:focus-visible{background:#ffda00;color:#151512}
+body:has(dialog[open],.drawer.open,.cart.open) .gs-back{display:none}
+footer{padding-bottom:72px!important}
+@media(max-width:600px){.gs-back{font-size:10px;left:7px;bottom:calc(10px + env(safe-area-inset-bottom));padding:10px 8px}}
+body:has(#toast:not([hidden])) .gs-back{display:none}
+@media(max-width:390px){body:has(.dock.filled) .gs-back{bottom:calc(60px + env(safe-area-inset-bottom))}}
+@media(max-width:760px){
+ html{scroll-behavior:auto!important;-webkit-text-size-adjust:100%}
+ body .gs-back{display:flex;position:static;justify-content:space-between;box-sizing:border-box;width:100%;min-height:38px;padding:8px 5vw;border:0;box-shadow:none;font-size:12px}
+ body:has(#toast:not([hidden])) .gs-back,body:has(dialog[open]) .gs-back{display:flex}
+ footer{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
+ body input:not([type=range]),body select,body textarea{font-size:16px}
+ main,.wrap,.grid>*{min-width:0}
+ dialog{overscroll-behavior:contain}
+ .mast .mast-inner nav,.top .navlinks{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+ .mast .mast-inner nav a,.top .navlinks a{min-height:44px}
+ .top{backdrop-filter:none!important}
+ .mast .mastInner nav{gap:clamp(9px,3.6vw,18px)}
+ .mast .mastInner nav a{min-height:44px;display:flex;align-items:center}
+ .mast .mastInner .mastTools button{min-width:36px;min-height:40px;padding:4px}
+ .locations .loclinks a{display:inline-flex;min-height:36px}
+ .links a span,.contact-grid p,.contact-spread a,footer a{overflow-wrap:anywhere}
+ .dock .dockOrder,.dock a{min-height:42px}
+ main .filters:has(.priceSort){grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding-block:12px}
+ main .filters:has(.priceSort) label:first-child{grid-column:1/-1}
+ main .filters label,main .filters .priceSort{min-width:0}
+ main .filters .priceSort summary{padding:12px 0;font-size:14px}
+ main .filters input,main .filters select{min-width:0;min-height:40px;font-size:16px}
+ main .catalogItem .add{width:42px;height:42px}
+}
+@media(max-width:370px){
+ .mast .mastInner .mastTools a{display:none}.mast .mastInner{gap:5px}
+ .mast .mastInner nav{gap:10px}.mast .mastInner .logo{width:48px}
+}

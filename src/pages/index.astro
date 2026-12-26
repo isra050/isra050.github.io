@@ -1,4 +1,5 @@
 ---
-import Home from '../components/Home.astro';
+import portfolio from '../portfolio.html?raw';
 ---
-<Home lang="es"/>
+<!doctype html>
+<html lang="es-VE" set:html={portfolio}></html>

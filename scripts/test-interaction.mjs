@@ -2,7 +2,6 @@ import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-const coversReady=existsSync('dist/covers/soy-altar-cover-desktop.webp')&&existsSync('dist/covers/soy-altar-cover-mobile.webp');
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4321'],{stdio:'inherit'});
 const root='http://127.0.0.1:4321';
 let browser;
@@ -38,27 +37,29 @@ try {
   const page=await browser.newPage({viewport:{width,height},colorScheme:'dark',hasTouch:width<=760});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(root);await page.waitForTimeout(250);
-  const soy=page.locator('.sheet[data-project="soy-altar"]');
-  assert.equal(await page.locator('.sheet').count(),4);
-  assert.deepEqual(await page.locator('.sheet').evaluateAll(els=>els.map(e=>e.dataset.project)),['soy-altar','constructora-ld','edufinance','desloque-party']);
-  assert.equal(await soy.getAttribute('href'),'/proyectos/soy-altar/');
-  assert.equal(await soy.getAttribute('target'),null);
-  assert.equal(await soy.locator('img').getAttribute('src'),coversReady?'/covers/soy-altar-cover-desktop.webp':'/projects/soy-altar-share.jpg');
-  assert.equal(await page.locator('.sheet video,.instagram-feature').count(),0);
+  const compact=width<960||height<660;
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://galiciastudio.com/');
+  assert(!/noindex/.test(await page.locator('meta[name="robots"]').getAttribute('content')));
+  assert.equal(await page.locator('.plates .face').count(),7);
+  assert.equal(await page.locator('#portafolio .feature').count(),3);
+  assert.equal(await page.locator('a[href="https://www.tiktok.com/@galiciastudio"]').count(),3);
+  assert.equal(await page.locator('#servicios .choices .need').count(),6);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on home');
-  if(await page.locator('.press-track').evaluate(el=>el.classList.contains('press-active'))){
-   const mobile=width<=760;
-   await page.evaluate(()=>{const t=document.querySelector('.press-track'),s=t.querySelector('.press-stage'),m=t.querySelector('.mobile-start'),header=document.querySelector('.header'),top=header.offsetHeight+5;const start=(innerWidth<=760?m.getBoundingClientRect().top:t.getBoundingClientRect().top-15)+scrollY-top;const step=innerWidth<=760?Math.max(245,Math.round(s.offsetHeight*.52)):Math.max(300,Math.round(innerHeight*.62));window.scrollTo({top:start+step,behavior:'instant'})});
-   await page.waitForTimeout(500);assert.match(await page.locator('#press-count').innerText(),/01 \/ 04/);assert.equal(await page.locator('.sheet.current').count(),1);
-   for(let n=2;n<=4;n++){await page.locator('#press-next').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 04'));assert.equal(await page.locator('.sheet.current').count(),1)}
-   for(let n=3;n>=1;n--){await page.locator('#press-prev').click();await page.waitForTimeout(1050);assert.match(await page.locator('#press-count').innerText(),new RegExp('0'+n+' / 04'))}
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+  assert(await page.locator('.opening h1 b').evaluateAll(lines=>lines.length===2&&lines.every(line=>line.offsetWidth<=line.parentElement.clientWidth+2)),'brand name clipped');
+  if(compact){
+    await page.locator('.stage.curtain:not(.entering)').waitFor({state:'visible',timeout:8000});
+    assert.equal(await page.evaluate(()=>window.scrollY),0);
+  }else{
+    await page.locator('#advance').click();
+    await page.locator('#advance[aria-label="Ir a propuestas"]').waitFor({state:'visible'});
   }
-  if(coversReady){
-   const art=soy.locator('.editorial-cover');const expected=await art.evaluate(el=>el.clientWidth/el.clientHeight<Math.SQRT2?'mobile':'desktop');
-   await page.waitForFunction(expected=>{const im=document.querySelector('.editorial-cover img');return im?.complete&&im.naturalWidth>0&&im.currentSrc.endsWith('soy-altar-cover-'+expected+'.webp')},expected);
-   assert.equal(await art.locator('img').evaluate(im=>getComputedStyle(im).objectFit),'contain');
-  }
-  await Promise.all([page.waitForURL(root+'/proyectos/soy-altar/'),soy.locator('.site-cover').click()]);
+  await page.locator('#portafolio .proyectos').click();
+  await page.locator('#proyectos:not([hidden])').waitFor({state:'visible'});
+  await page.locator('#proyectos a[href="#soy-altar"]').first().click();
+  await page.locator('#caso:not([hidden])').waitFor({state:'visible'});
+  assert.match(await page.locator('#caso').innerText(),/Soy Altar/i);
+  await page.goto(root+'/proyectos/soy-altar/');
   assert.match(await page.locator('h1').innerText(),/Soy Altar/);
   assert.equal(await page.locator('.case-visit').getAttribute('href'),'https://soyaltar.com');
   assert.equal(await page.locator('.case-back').getAttribute('href'),'/#work');
@@ -87,7 +88,13 @@ try {
   }else{assert.equal(await page.locator('.reel-preview').count(),0);}
   assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'),/constructora-ld-share\.jpg$/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on Constructora LD case');
-  if(width===1440||width===390){await page.goto(root+'/#contact');await verifyContact(page,'es')}
+  if(width===1440||width===390){
+   await page.goto(root+'/#contact');
+   await page.waitForURL(root+'/#contacto');
+   assert.match(await page.locator('#contacto a[href^="mailto:"]').first().getAttribute('href'),/^mailto:proyectos@galiciastudio\.com/);
+   await page.goto(root+'/servicios/');
+   assert.equal(await page.locator('a.need').count(),6);
+  }
   assert.deepEqual(errors,[]);await page.close();console.log('Passed home + internal case:',width,height);
  }
  const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:390,height:844}});

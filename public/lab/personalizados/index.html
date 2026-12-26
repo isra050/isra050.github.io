@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-VE">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="description" content="Catálogo de Galicia Studio: franelas oversize, hoodies, diseños, personalización, grabado láser y al mayor en Maracaibo.">
+<title>Galicia Studio | Inicio</title>
+<link rel="icon" href="/lab/light.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="catalog.js"></script><script defer src="logic.js"></script><script defer src="app.js"></script>
+<style>.brand>span{display:none}.brand img,.footer .brand img{width:auto;height:44px}.contact-brand img{object-fit:contain}</style><link rel="stylesheet" href="/lab/label.css"><script defer src="/lab/label.js"></script></head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="#inicio" aria-label="Galicia Studio, inicio"><img src="/lab/light.svg" width="58" height="58" alt="Galicia Studio"><span>Galicia<span class="brand-sub">STUDIO</span></span></a>
+    <button class="menu-toggle icon-button" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <nav id="site-nav" aria-label="Navegación principal"><a data-route="inicio" href="#inicio">Inicio</a><a data-route="catalogo" href="#catalogo">Catálogo</a><a data-route="personaliza" href="#personaliza">Personaliza</a><a data-route="servicios" href="#servicios">Servicios</a><a data-route="contacto" href="#contacto">Contacto</a></nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1"></main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <a class="brand" href="#inicio"><img src="/lab/light.svg" width="70" height="70" alt="Galicia Studio"><span>Galicia<span class="brand-sub">STUDIO</span></span></a>
+    <div><strong>Encuéntranos</strong><p>Maracaibo, Venezuela</p><a class="footer-link" href="#contacto">Contacto ↗</a></div>
+    <nav aria-label="Enlaces de pie de página"><a href="#catalogo">Catálogo</a><a href="#personaliza">Personaliza</a><a href="#servicios">Servicios</a></nav>
+    <div class="footer-social"><a href="https://www.instagram.com/galiciastud.io/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/584221118407" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+  </div>
+</footer>
+<div class="floating-tools" aria-label="Accesos rápidos">
+  <a class="float-button instagram" href="https://www.instagram.com/galiciastud.io/" target="_blank" rel="noopener" aria-label="Instagram de Galicia Studio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span>
+  </a>
+  <button class="float-button whatsapp" id="cart-toggle" aria-label="Abrir WhatsApp" type="button">
+    <svg id="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.6a8.4 8.4 0 0 1-12.5 7.3L3 20l1.2-4.8a8.4 8.4 0 1 1 16.2-3.6Z"/><path d="M9 8.5c.4-.4.7.2 1 1s-.1 1.1-.5 1.5c.6 1.5 1.9 2.7 3.5 3.2.5-.7.8-1 1.4-.7l1.7.9c.4.3.2 1.1-.3 1.5-1.2 1-4.2-.1-6.2-2.1C7.7 12 7.4 9.7 9 8.5Z"/></svg>
+    <svg id="bag-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="dock-label">WhatsApp</span><span id="cart-count" hidden>0</span>
+  </button>
+</div>
+<div id="toast" role="status" aria-live="polite" class="toast"></div>
+<dialog id="product-dialog" class="modal" aria-labelledby="modal-title">
+  <div class="modal-head"><h2 id="modal-title">Producto</h2><button type="button" class="icon-button close-modal" id="close-product" aria-label="Cerrar producto">×</button></div>
+  <div class="modal-body">
+    <div class="modal-image"><div id="modal-photo" class="modal-photo"></div><p id="modal-color-note" class="color-note" hidden>Color aproximado</p></div>
+    <div class="modal-options">
+      <p class="modal-description" id="modal-description"></p>
+      <strong class="modal-price" id="modal-price"></strong>
+      <fieldset><legend id="modal-color-label">Color</legend><div id="modal-colors" class="swatches" role="group" aria-labelledby="modal-color-label"></div></fieldset>
+      <fieldset><legend id="modal-size-label">Talla</legend><div id="modal-sizes" class="size-options" role="group" aria-labelledby="modal-size-label"></div></fieldset>
+      <fieldset><legend>Cantidad</legend><div class="quantity"><button id="modal-minus" type="button" aria-label="Reducir cantidad">−</button><output id="modal-qty" aria-live="polite">1</output><button id="modal-plus" type="button" aria-label="Aumentar cantidad">+</button></div></fieldset>
+    </div>
+  </div>
+  <div class="modal-bottom"><div><span>Subtotal</span><strong id="modal-subtotal"></strong></div><button class="button gold" id="modal-add" type="button">Agregar al carrito <span aria-hidden="true">＋</span></button></div>
+</dialog>
+<dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+  <div class="modal-head"><h2 id="cart-title">Tu carrito</h2><button type="button" class="icon-button close-modal" id="close-cart" aria-label="Cerrar carrito">×</button></div>
+  <div id="cart-lines" class="cart-lines"></div>
+  <div class="cart-bottom"><div class="cart-total"><strong>Total</strong><strong id="cart-total">USD 0.00</strong></div><a id="send-order" class="button ink" href="https://wa.me/584221118407" target="_blank" rel="noopener">Enviar pedido por WhatsApp ↗</a></div>
+</dialog>
+<noscript><p class="noscript">Activa JavaScript para navegar el catálogo y usar el carrito.</p></noscript>
+</body>
+</html>
