@@ -1,3 +1,4 @@
+import {verifyThemes} from "./test-themes.mjs";
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -117,4 +118,5 @@ try {
  await page.goto(root+'/en/#contact');await verifyContact(page,'en');
  for(const slug of ['edufinance','desloque-party']){await page.goto(root+'/proyectos/'+slug+'/');assert.equal(await page.locator('.project-case h1').count(),1)}
  await page.close();
+ await verifyThemes(browser,root);
 }finally{await browser?.close();server.kill()}

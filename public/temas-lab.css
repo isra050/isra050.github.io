@@ -1,0 +1,35 @@
+/* Each sample keeps its own product photography, artwork and accent colors. */
+:root {color-scheme: light dark}
+@media (prefers-color-scheme:light) {
+  :root {color-scheme:light;color-scheme:only light}
+  body .gs-actions .gs-back {background:#f5f4ee;color:#101010}
+  body .gs-actions .gs-back:hover {background:white;color:#101010}
+}
+@media (prefers-color-scheme:dark) {
+  :root {color-scheme:dark;color-scheme:only dark}
+  html[data-lab="tecnologia"] {background:var(--ink);color:var(--paper);--muted:var(--line)}
+  [data-lab="tecnologia"] :is(.mast,.campaign,footer,.slideNav button,.zoom,.close,.btn.yellow,.skip){color:var(--ink)}
+  [data-lab="tecnologia"] .modes button {color:var(--paper)}
+  [data-lab="tecnologia"] .modes button[aria-pressed=true] {color:var(--yellow);border-color:var(--yellow)}
+  [data-lab="tecnologia"] :is(.basket,.modal,.drawer,.dialog,.filters select option){background:var(--ink);color:var(--paper)}
+  [data-lab="industrial"] body,[data-lab="industrial"] :is(header,article,dialog,output,#book .row) {background:#062c3d;color:white}
+  [data-lab="industrial"] header img {content:url("/lab/light.svg")}
+  [data-lab="industrial"] :is(.light,.band,.trail,#branches article:target) {background:#082e40;color:white}
+  [data-lab="industrial"] :is(.grid p,.split p,.sub){color:#def2f6}
+  [data-lab="industrial"] :is(.jump,small,.back,#contact a,#cards .more,#featured .more){color:#53ffd1}
+  [data-lab="industrial"] :is(input,button:not(.cta,.buy,.tile),select){color:#062c3d;color-scheme:light}
+  [data-lab="industrial"] .hero #pause {color:white}
+  [data-lab="personalizados"] body {background:var(--ink);color:var(--cream)}
+  [data-lab="personalizados"] :is(.product-card,.cream,.cream-bg,.gold,.lila,.gold-bg,.lila-bg){color:var(--ink);color-scheme:light}
+  [data-lab="fotografia"] .light {color-scheme:light}
+}
+@media(forced-colors:active) {
+  .gs-actions a {outline:1px solid LinkText;outline-offset:-2px}
+}
+@media(prefers-color-scheme:dark){
+ [data-lab="tecnologia"] .sortPanel{background:var(--ink);color:var(--paper)}
+ [data-lab="tecnologia"] .slideNav button:hover {color:var(--yellow)}
+ [data-lab="tecnologia"] .catalogItem .add:hover {color:var(--ink)}
+ [data-lab="industrial"] :is(.dark,.hero) button:not(.cta,.buy,.tile,#pause){background:white;color:#062c3d}
+ [data-lab="personalizados"] :is(.gold,.lila,.cream-bg,.gold-bg,.lila-bg) .button.ink{color:var(--cream)}
+}

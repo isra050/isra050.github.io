@@ -1,5 +1,5 @@
 @font-face{font-family:DM Sans;src:url('assets/dm-sans.woff2') format('woff2');font-style:normal;font-weight:100 1000;font-display:swap}
-:root{--cream:#F1E8D5;--gold:#F2B630;--red:#D14A5E;--navy:#03304E;--lila:#C5B7D6;--ink:#0B0B0B;--white:#fff;--header-h:66px;--border:2px solid var(--ink);--shadow:4px 4px 0 var(--ink);font:16px/1.45 'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--cream);color-scheme:light}
+:root{--cream:#F1E8D5;--gold:#F2B630;--red:#D14A5E;--navy:#03304E;--lila:#C5B7D6;--ink:#0B0B0B;--white:#fff;--header-h:66px;--border:2px solid var(--ink);--shadow:4px 4px 0 var(--ink);font:16px/1.45 'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--cream)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
 body{margin:0;padding-top:var(--header-h);min-height:100vh;background:var(--cream)}

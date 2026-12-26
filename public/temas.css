@@ -1,0 +1,59 @@
+/* The identity tokens stay constant. Only the surfaces and their foregrounds switch. */
+:root {
+  color-scheme: light dark;
+  --gs-bg: var(--ink); --gs-stage:#101010;
+  --gs-text: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; color-scheme: only dark }
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light; color-scheme: only light;
+    --gs-bg: var(--paper); --gs-stage:var(--paper);
+    --gs-text: var(--ink);
+  }
+}
+html,body { background-color:var(--gs-bg); color:var(--gs-text) }
+body .masthead { background-color:var(--gs-stage)!important }
+.stage,.stage .offer,.masthead nav.open { background-color:var(--gs-stage) }
+@media (prefers-color-scheme: light) {
+  .masthead .brand img {content:url("/media/logo.svg")}
+  .stage>.imprint,.opening p,.need strong,.case-tech h3,.case-tech li {color:var(--ink)}
+  .stage .opening .explore-mobile,.stage #advance,.need b,.serviceintro small,.story small,
+  .introcase small,.editorial small,.case-details h3,.job small,.guide a,
+  .policy section a,.policy .line,.policy>p,.job:hover span,
+  .masthead .socials a:hover,.need:hover strong,.sample small {color:var(--ink)}
+  .case-details h3,.introcase small,.editorial small {text-decoration:underline;text-decoration-color:var(--tone);text-underline-offset:.13em}
+  .introcase em {color:var(--tone)}
+  .lead p,.job p,.point p,.need span,.policy section p,.case-details p,figcaption,
+  .project span,.project p,.sample p,.guide p {color:#484848}
+  .project small,.sample small,.need:hover strong,.policy section a,.policy .line,.guide a {
+    text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:.17em
+  }
+  .sample small {text-decoration-color:var(--tint)}
+  .artist>g[stroke="#f5f4ee"] {stroke:var(--ink)}
+  .talk:hover,.talk[data-active],.masthead .whatsapp:hover {background:var(--ink);color:var(--paper)}
+  .talk:hover:before,.talk[data-active]:before {background:var(--accent)}
+  #caso .introcase .app-link:hover {background:var(--ink);color:var(--paper)}
+  .masthead .socials a:hover {background:var(--accent)}
+  .stage .offer,.case-details,.case-tech,.case-tech li,.trail,.need+.need,.masthead,#toggle {border-color:#777}
+  .end,.progress,.lab,.colophon {color:var(--paper)}
+  .stage .steps i:not(.lit) {border-color:var(--ink)}
+}
+@media (prefers-color-scheme:light) and (max-width:1040px), (prefers-color-scheme:light) and (max-height:540px) {
+  #works .project small {color:var(--ink)}
+}
+/* In the pinned sequence the proposal panel borrows the stage background. */
+@media (min-width:960px) and (min-height:660px) and (prefers-reduced-motion:no-preference) {
+  .stage .offer,.stage .lab {background-color:transparent;color:var(--gs-text)}
+  .stage .lab .imprint {color:var(--gs-text)}
+}
+@media (forced-colors: active) {
+  .masthead .brand img,.colophon .studio-info img {content:url("/media/logo.svg");background:white}
+  .masthead a:focus-visible,.feature:focus-visible,a:focus-visible,button:focus-visible {outline:2px solid Highlight}
+  .whatsapp,.biglink,.talk,.project small,.sample small,#quick {outline:1px solid ButtonText;outline-offset:-1px}
+  .plates .face {stroke:CanvasText!important;fill:Canvas!important}
+  .plates .face:last-child {fill:CanvasText!important}
+  .imprint {visibility:hidden}
+}

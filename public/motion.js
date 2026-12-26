@@ -28,9 +28,27 @@ const narrowTracks=[
  [.115,.87,.082,-.68,.14,.14],[.98,.65,.043,2.14,.04,.7],[.44,.91,.051,1.1,.45,.92]
 ];
 const sequence=[.02,.15,.05,.12,.09,.18,0];
-const ink='#101010',gold='#ffda00';
+// Paint servers leave the outlines and their animation untouched.
+const painted=document.documentElement.hasAttribute('data-samsung');
+const ink=painted?'url(#gs-ink) #101010':'#101010',gold=painted?'url(#gs-gold) #ffda00':'#ffda00';
 const cursor={x:0,y:0,until:0,touch:false};
 const NS='http://www.w3.org/2000/svg';
+if(painted){
+ const defs=document.createElementNS(NS,'defs');
+ for(const [id,color] of [['gs-ink','#101010'],['gs-gold','#ffda00']]){
+   const gradient=document.createElementNS(NS,'linearGradient');
+   gradient.id=id;
+   gradient.setAttribute('gradientUnits','userSpaceOnUse');
+   for(const offset of ['0','1']){
+     const stop=document.createElementNS(NS,'stop');
+     stop.setAttribute('stop-color',color);
+     stop.setAttribute('offset',offset);
+     gradient.append(stop);
+   }
+   defs.append(gradient);
+ }
+ svg.append(defs);
+}
 function pathIn(parent,type,d){
  const path=document.createElementNS(NS,'path');
  if(d)path.setAttribute('d',d);
