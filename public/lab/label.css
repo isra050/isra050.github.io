@@ -1,19 +1,46 @@
-.gs-back{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:39;display:inline-flex;align-items:center;background:#151512;color:#ffda00;border:1px solid #ffda00;font:700 11px/1.1 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:11px 13px;box-shadow:2px 2px #151512}
-.gs-back:hover,.gs-back:focus-visible{background:#ffda00;color:#151512}
-body:has(dialog[open],.drawer.open,.cart.open) .gs-back{display:none}
-footer{padding-bottom:72px!important}
-@media(max-width:600px){.gs-back{font-size:10px;left:7px;bottom:calc(10px + env(safe-area-inset-bottom));padding:10px 8px}}
-body:has(#toast:not([hidden])) .gs-back{display:none}
-@media(max-width:390px){body:has(.dock.filled) .gs-back{bottom:calc(60px + env(safe-area-inset-bottom))}}
+/* Shared studio links, kept outside the product cart and sample checkout. */
+body .gs-actions{
+  position:fixed;z-index:39;left:clamp(14px,2vw,32px);bottom:calc(20px + env(safe-area-inset-bottom));
+  display:flex;align-items:stretch;isolation:isolate;
+  border:2px solid #111;background:#111;box-shadow:0 0 0 1px #fff6,4px 4px 0 #15151550;
+  color:#fff;gap:2px;box-sizing:border-box
+}
+body .gs-actions a{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.72em;
+  padding:0 clamp(15px,1.55vw,26px);min-height:54px;font:700 clamp(15px,1.15vw,19px)/1.09 Arial,sans-serif;
+  letter-spacing:-.035em;white-space:nowrap;text-decoration:none;text-transform:none;
+  border:0;border-radius:0;transition:background-color .16s,color .16s
+}
+body .gs-actions .gs-back{background:#141414;color:white}
+body .gs-actions .gs-quote{background:#ffda00;color:#111}
+body .gs-actions svg{width:1.24em;height:1.24em;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2.35}
+body .gs-actions a:focus-visible{outline:3px solid #468eff;outline-offset:-4px}
+@media(hover:hover){
+ body .gs-actions .gs-back:hover{color:#ffda00}
+ body .gs-actions .gs-quote:hover{background:white}
+}
+footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+@media(min-width:761px){
+ body:has(dialog[open],.drawer.open,.cart.open,#toast:not([hidden])) .gs-actions{display:none}
+}
+@media(max-width:760px){
+ html{--gs-height:calc(52px + env(safe-area-inset-top));scroll-padding-top:var(--gs-height)}
+ body .gs-actions{position:sticky;top:0;left:auto;bottom:auto;width:100%;padding-top:env(safe-area-inset-top);
+  height:var(--gs-height);display:grid;grid-template-columns:1fr 1fr;box-shadow:none;z-index:41}
+ body .gs-actions a{padding:0 2px;font-size:clamp(13px,3.56vw,16px);min-height:44px;gap:.38em}
+ body .gs-actions svg{width:1.13em;height:1.13em}
+ body:has(.gs-actions)>header:is(.top,.mast):not(:has(.mastInner)),body:has(.gs-actions)>header:not([class]){top:var(--gs-height)}
+}
+@media(max-width:345px){
+ body .gs-actions a{font-size:12.5px;gap:4px}
+}
 @media(max-width:760px){
  html{scroll-behavior:auto!important;-webkit-text-size-adjust:100%}
- body .gs-back{display:flex;position:static;justify-content:space-between;box-sizing:border-box;width:100%;min-height:38px;padding:8px 5vw;border:0;box-shadow:none;font-size:12px}
- body:has(#toast:not([hidden])) .gs-back,body:has(dialog[open]) .gs-back{display:flex}
  footer{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
  body input:not([type=range]),body select,body textarea{font-size:16px}
  main,.wrap,.grid>*{min-width:0}
  dialog{overscroll-behavior:contain}
- .mast .mast-inner nav,.top .navlinks{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain}
+ .mast .mast-inner nav,.top .navlinks{max-height:calc(100dvh - 96px - var(--gs-height));overflow-y:auto;overscroll-behavior:contain}
  .mast .mast-inner nav a,.top .navlinks a{min-height:44px}
  .top{backdrop-filter:none!important}
  .mast .mastInner nav{gap:clamp(9px,3.6vw,18px)}
@@ -32,4 +59,13 @@ body:has(#toast:not([hidden])) .gs-back{display:none}
 @media(max-width:370px){
  .mast .mastInner .mastTools a{display:none}.mast .mastInner{gap:5px}
  .mast .mastInner nav{gap:10px}.mast .mastInner .logo{width:48px}
+}
+/* Account for the demo's own sticky masthead when opening a deep link. */
+html:has(header.top){scroll-padding-top:calc(76px + var(--gs-height,0px))}
+html:has(header:not([class]) .cta){scroll-padding-top:calc(106px + var(--gs-height,0px))}
+body .hero .film video{object-position:50% 5%;transform-origin:50% 0}
+body img.feature.portrait{object-position:50% 4%}
+@media(max-width:760px){
+ body .hero .film video{object-position:50% 2%}
+ body .hero #pause{right:3%;top:9px;padding:8px 10px}
 }
