@@ -10,10 +10,10 @@ const root=Astro.site||new URL('https://galiciastudio.com');
 const canonical=new URL(lang==='en'?enPath:esPath,root);
 const shareImage=new URL(socialImage||'/brand/og-galicia.png',root);
 const shareAlt=socialImage?title:'Galicia Studio — logotipo';
-const website={'@context':'https://schema.org','@type':'WebSite',name:'Galicia Studio',url:root.href,inLanguage:['es','en'],publisher:{'@type':'Organization',name:'Galicia Studio',founder:{'@type':'Person',name:'Israel Galicia',sameAs:['https://github.com/isra050','https://www.linkedin.com/in/israel-galicia']}}};
+const website={'@context':'https://schema.org','@type':'WebSite',name:'Galicia Studio',url:root.href,inLanguage:['es','en'],publisher:{'@type':'Organization','@id':root.href+'#studio',url:root.href,name:'Galicia Studio',founder:{'@type':'Person',name:'Israel Galicia',sameAs:['https://github.com/isra050','https://www.linkedin.com/in/israel-galicia']}}};
 const schema=canonical.pathname==='/en/'?website:{
  '@context':'https://schema.org','@type':'WebPage',url:canonical.href,name:title,
- description,inLanguage:lang,isPartOf:{'@type':'WebSite',name:'Galicia Studio',url:root.href},
+ description,inLanguage:lang,isPartOf:{'@type':'WebSite','@id':root.href+'#website',name:'Galicia Studio',url:root.href},
  image:shareImage.href,publisher:website.publisher
 };
 ---

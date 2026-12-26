@@ -56,23 +56,24 @@ try {
     await page.locator('#advance').click();
     await page.locator('#advance[aria-label="Ir a propuestas"]').waitFor({state:'visible'});
   }
+  assert.equal(await page.locator('#portafolio .proyectos').getAttribute('href'),'/proyectos/');
   await page.locator('#portafolio .proyectos').click();
   await page.locator('#proyectos:not([hidden])').waitFor({state:'visible'});
-  await page.locator('#proyectos a[href="#soy-altar"]').first().click();
+  await page.locator('#proyectos a[href="/proyectos/soy-altar/"]').first().click();
   await page.locator('#caso:not([hidden])').waitFor({state:'visible'});
   assert.match(await page.locator('#caso').innerText(),/Soy Altar/i);
   assert.match(await page.locator('#caso .case-features').innerText(),/Vistas de YouTube/i);
   assert.match(await page.locator('#caso .case-tech').innerText(),/Payload CMS/i);
   await page.locator('#caso .back').click();
-  await page.locator('#works a[href="#desloque-party"]').click();
+  await page.locator('#works a[href="/proyectos/desloque-party/"]').click();
   await page.locator('#caso .app-link').waitFor({state:'visible'});
   assert.equal(await page.locator('#caso .app-link').getAttribute('href'),'https://desloque.vercel.app/');
   assert.equal(await page.locator('#caso .introcase .talk').getAttribute('href'),'https://desloque-web.vercel.app');
-  assert.equal(await page.locator('#caso .trail a[href="#soy-altar"]').count(),1);
+  assert.equal(await page.locator('#caso .trail a[href="/proyectos/soy-altar/"]').count(),1);
   await page.goto(root+'/proyectos/soy-altar/');
   assert.match(await page.locator('h1').innerText(),/Soy Altar/);
   assert.equal(await page.locator('.case-visit').getAttribute('href'),'https://soyaltar.com');
-  assert.equal(await page.locator('.case-back').getAttribute('href'),'/#work');
+  assert.equal(await page.locator('.case-back').getAttribute('href'),'/proyectos/');
   assert.equal(await page.locator('.case-screens img').count(),2);
   assert.equal(await page.locator('.project-case video,.case-player,.instagram-feature,.instagram-load').count(),0);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on case');

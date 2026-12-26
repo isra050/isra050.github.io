@@ -15,7 +15,8 @@ function fragment(start:string,end:string){
  const b=portfolio.indexOf(end,a);
  if(a<0||b<0)throw Error('Missing portfolio fragment '+start);
  return portfolio.slice(a,b+end.length)
-  .replaceAll('href="#proyectos"','href="/proyectos/" aria-current="page" data-active')
+  .replaceAll('data-view="proyectos"','aria-current="page" data-active')
+  .replaceAll(' data-view="servicios"','')
   .replace(/href="#(inicio|servicios|lab|en-desarrollo)"/g,'href="/#$1"');
 }
 const header=fragment('<header class="masthead"','</header>');
@@ -50,7 +51,7 @@ const styles=fragment('<link rel="icon"','</head>').replace('</head>','');
 <body id="arriba">
  <Fragment set:html={header}/>
  <main id="proyectos" class="page">
-  <section class="lead"><h1>Proyectos<em>.</em></h1><p>Sitios web y aplicaciones. Explora cada proyecto para conocer cómo funciona y con qué tecnologías lo construimos.</p></section>
+  <section class="lead"><h1>Proyectos<em>.</em></h1><p>Explora el sitio de Constructora LD, las inscripciones de Life’s Gym, la música de Soy Altar y la app privada de Desloque.</p></section>
   <div id="works">
    {featuredProjects.map((project,i)=><a class="project" style={'--order:'+i} href={projectPath(project.slug,'es')}>
     <div class="print"><img src={project.poster||project.cover} loading={i===0?'eager':'lazy'} decoding="async" alt={'Portada de '+project.name}/></div>

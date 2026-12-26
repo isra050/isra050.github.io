@@ -25,3 +25,19 @@ for(const url of urls){
   for(const json of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))JSON.parse(json[1]);
 }
 console.log('Sitemap verified',urls.length,'pages');
+
+// Walk ordinary links in the published HTML, without the browser's hash router.
+const depth=new Map([['/',0]]);
+for(const [path,level] of depth){
+  const html=readFileSync('dist'+path+'index.html','utf8');
+  for(const [,href] of html.matchAll(/<a\b[^>]*?\shref=["']([^"']+)["']/gi)){
+    const target=new URL(href,site+path);
+    if(target.origin===site && paths.has(target.pathname) && !depth.has(target.pathname)){
+      depth.set(target.pathname,level+1);
+    }
+  }
+}
+for(const path of paths)assert(depth.has(path),'Sitemap page without internal links: '+path);
+assert.match(readFileSync('dist/404.html','utf8'),/name="robots" content="noindex/);
+assert(!paths.has('/404.html'));
+console.log('Reachable from home via HTML links:',depth.size,'pages, max clicks:',Math.max(...depth.values()));

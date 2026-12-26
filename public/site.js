@@ -62,7 +62,10 @@ const labData=[
 ];
 const demoPath=d=>'/lab/'+d.id+'/';
 const photo=(d,n)=>'<i aria-hidden="true" class="photo" style="background-image:url('+demoPath(d)+d.pics[n]+')"></i>';
-$('works').innerHTML=works.map((w,i)=>'<a href="#'+w.id+'" class="project" style="--order:'+i+'"><div class="print"><img loading="lazy" decoding="async" src="'+covers[i]+'" alt="Portada de '+w.name+'"></div><strong>'+w.name+'</strong><span>'+w.cat+'</span><p>'+w.brief+'</p><small>Ver caso completo +</small></a>').join('');
+// Keep the canonical URL for sharing, new tabs and crawlers. Normal clicks
+// still use the existing animated views and their hash-based history.
+const caseLink=id=>'href="/proyectos/'+id+'/" data-view="'+id+'"';
+$('works').innerHTML=works.map((w,i)=>'<a '+caseLink(w.id)+' class="project" style="--order:'+i+'"><div class="print"><img loading="lazy" decoding="async" src="'+covers[i]+'" alt="Portada de '+w.name+'"></div><strong>'+w.name+'</strong><span>'+w.cat+'</span><p>'+w.brief+'</p><small>Ver caso completo +</small></a>').join('');
 $('demos').innerHTML=labData.map((d,i)=>'<a class="sample" href="'+demoPath(d)+'" style="--order:'+i+';--tint:'+d.tint+'"><div class="duo">'+photo(d,0)+photo(d,1)+'</div><strong>'+d.title+'</strong><p>'+d.brief+'</p><small>Abrir propuesta +</small></a>').join('');
 let shown=0,picture=0;
 function gallery(index){
@@ -80,7 +83,7 @@ function showWork(i){
  shown=i;
  const d=works[i],s=stories[i],next=works[(i+1)%works.length];
  $('caso').style.setProperty('--tone',s.tone);
- $('caso').innerHTML='<a class="back" href="#proyectos">Todos los proyectos</a><section class="introcase"><div><small>'+d.cat+'</small><h2>'+d.name+'<em>.</em></h2><p>'+d.need+'</p><div class="actions">'+external('https://'+d.url,d.app?'Ver la web ↗':'Visitar '+d.url,'talk')+(d.app?external(d.app,'Abrir la app ↗','app-link'):'')+(d.promo?external('https://www.instagram.com/reel/'+d.promo+'/','Ver reel'):'')+'</div></div><img src="'+covers[i]+'" alt="Portada de '+d.name+'"></section><section class="editorial"><small>'+(d.app?'Web y aplicación instalable':'Diseño y desarrollo web')+'</small><h3>'+s.title+'</h3><div><p>'+s.info+'</p><p>'+s.detail+'</p></div></section>'+detailSection(d.id)+'<section class="casegrid"  aria-label="Imágenes y videos del proyecto">'+s.photos.map(([src,caption],n)=>'<figure>'+(src.endsWith('.mp4')?'<video src="cases/'+src+'#t=0.4" controls muted playsinline preload="metadata" aria-label="'+caption+'"></video>':'<button aria-label="Ampliar '+caption+'" data-photo="'+n+'"><img loading="lazy" decoding="async" src="cases/'+src+'" alt="'+caption+'"></button>')+'<figcaption>'+caption+'</figcaption></figure>').join('')+'</section><div class="trail">'+external(contact('me interesa un proyecto similar a '+d.name+'. ¿Podemos conversar?'),'Quiero algo similar','talk')+'<a href="#'+next.id+'">Siguiente caso · '+next.name+'</a></div>';
+ $('caso').innerHTML='<a class="back" href="/proyectos/" data-view="proyectos">Todos los proyectos</a><section class="introcase"><div><small>'+d.cat+'</small><h2>'+d.name+'<em>.</em></h2><p>'+d.need+'</p><div class="actions">'+external('https://'+d.url,d.app?'Ver la web ↗':'Visitar '+d.url,'talk')+(d.app?external(d.app,'Abrir la app ↗','app-link'):'')+(d.promo?external('https://www.instagram.com/reel/'+d.promo+'/','Ver reel'):'')+'</div></div><img src="'+covers[i]+'" alt="Portada de '+d.name+'"></section><section class="editorial"><small>'+(d.app?'Web y aplicación instalable':'Diseño y desarrollo web')+'</small><h3>'+s.title+'</h3><div><p>'+s.info+'</p><p>'+s.detail+'</p></div></section>'+detailSection(d.id)+'<section class="casegrid"  aria-label="Imágenes y videos del proyecto">'+s.photos.map(([src,caption],n)=>'<figure>'+(src.endsWith('.mp4')?'<video src="cases/'+src+'#t=0.4" controls muted playsinline preload="metadata" aria-label="'+caption+'"></video>':'<button aria-label="Ampliar '+caption+'" data-photo="'+n+'"><img loading="lazy" decoding="async" src="cases/'+src+'" alt="'+caption+'"></button>')+'<figcaption>'+caption+'</figcaption></figure>').join('')+'</section><div class="trail">'+external(contact('me interesa un proyecto similar a '+d.name+'. ¿Podemos conversar?'),'Quiero algo similar','talk')+'<a '+caseLink(next.id)+'>Siguiente caso · '+next.name+'</a></div>';
  $('caso').querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>gallery(+b.dataset.photo))
 }
 // Preserve links from existing bilingual case studies and old campaigns.
@@ -97,7 +100,7 @@ function route(){
  if(active&&!compact.matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('wipe').animate([{transform:'scaleY(1)',transformOrigin:'top'},{transform:'scaleY(0)',transformOrigin:'top'}],{duration:430,easing:'cubic-bezier(.67,0,.18,1)'});
  const section=['servicios','contacto','portafolio'].includes(key)?$(key):null;
  paths.forEach(k=>$(k).hidden=k!==dest);
- for(const a of document.querySelectorAll('header a'))a.toggleAttribute('data-active',a.hash==='#'+(w>=0?'proyectos':section?key:dest));
+ for(const a of document.querySelectorAll('header a'))a.toggleAttribute('data-active',(a.dataset.view||a.hash.slice(1))===(w>=0?'proyectos':section?key:dest));
  if(dest!=='caso')$('caso').replaceChildren();
 
  if(w>=0)showWork(w);
@@ -108,8 +111,15 @@ function route(){
  active=dest;window.dispatchEvent(new Event('viewchange'))
 }
 document.addEventListener('click',e=>{
- const link=e.target.closest('a[href^="#"]');
- if(!link||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const link=e.target.closest('a[data-view],a[href^="#"]');
+ if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(link.dataset.view){
+   e.preventDefault();
+   const hash='#'+link.dataset.view;
+   if(location.hash===hash)route();
+   else location.hash=hash;
+   return
+ }
  if(link.hash==='#arriba'||link.hash==='#contacto'){
    e.preventDefault();
    const target=link.hash==='#arriba'?document.body:$('contacto');
