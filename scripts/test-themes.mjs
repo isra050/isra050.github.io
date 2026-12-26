@@ -22,7 +22,15 @@ export async function verifyThemes(browser, root) {
       assert.equal(await cta.evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 218, 0)');
       // Test the graphic fallback directly, without impersonating a Samsung device.
       await page.evaluate(()=>document.documentElement.toggleAttribute('data-samsung',true));
-      assert.equal(await cta.evaluate(n=>getComputedStyle(n).backgroundClip),'text, padding-box');
+      if(colorScheme==='light'){
+        const script=await page.locator('script[src^="/samsung-paint.js"]').getAttribute('src');
+        await page.addScriptTag({url:new URL(script,page.url()).href});
+      }
+      assert.equal(await page.locator('.masthead').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(16, 16, 16)');
+      assert(await cta.locator('canvas.gs-paint').isVisible());
+      const panel=page.locator('.feature.proyectos > canvas.gs-paint');
+      assert.equal(await panel.count(),1);
+      assert.deepEqual(await panel.evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,1,1).data)),[255,218,0,255]);
       const png=(await cta.screenshot({animations:'disabled'})).toString('base64');
       const px=await page.evaluate(async encoded=>{
         const img=new Image();
@@ -46,6 +54,7 @@ export async function verifyThemes(browser, root) {
     await page.evaluate(()=>document.documentElement.toggleAttribute('data-samsung',true));
     await page.emulateMedia({forcedColors:'active'});
     await page.waitForFunction(()=>matchMedia('(forced-colors:active)').matches);
+    assert.equal(await cta.locator('canvas.gs-paint').isVisible(),false);
     assert.equal(await cta.evaluate(n=>getComputedStyle(n).backgroundImage),'none');
     assert.equal(await cta.evaluate(n=>getComputedStyle(n).forcedColorAdjust),'auto');
     assert.notEqual(await cta.evaluate(n=>getComputedStyle(n).webkitTextFillColor),'rgba(0, 0, 0, 0)');

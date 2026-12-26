@@ -1,57 +1,57 @@
-/* Solid paint tiles for Samsung Internet. Keep real text and fallback colors.
-   Never clip text when the system requests contrast colors or print output. */
+/* Only Samsung Internet. Never substitute text with an image. */
+canvas.gs-paint {display:none;pointer-events:none;animation:none}
+[data-paint]>.gs-paint-text {display:contents;font:inherit;color:inherit;letter-spacing:inherit}
 @media screen and (forced-colors:none) and (prefers-contrast:no-preference) {
-  html[data-samsung] {
-    --gs-gold-tile:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAxklEQVR42u3RQREAAAjDsPmXiBkmAx65q4ImO9FhFgAAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAAWAAAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQABeVI7FRuvGoTPjAAAAAElFTkSuQmCC");
-    --gs-ink-tile:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAw0lEQVR42u3RMQEAAAzCMATgXy8ytiOV0KQ6LRYAACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAB8aIU9AIgeKBx7AAAAAElFTkSuQmCC");
-    --gs-black-tile:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAw0lEQVR42u3RMQEAAAzCMCTgXy0ytiOV0KQ6LRYAACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAB8aHF8ALVDo7FAAAAAAElFTkSuQmCC");
-    --gs-paper-tile:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAx0lEQVR42u3RMQ0AAAgEsfcvlgl2ZMDQ5BRcM106LBYAACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAAALgAAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAPrS+PcqcZZodggAAAABJRU5ErkJggg==");
-    --gs-white-tile:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAwklEQVR42u3RMQEAAAzCMPybBhnbkUpoUp0WCwAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAD40lOlLMgbApgMAAAAASUVORK5CYII=");
-    --gs-lab-tile:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAw0lEQVR42u3RMQEAAAzCMCzg3ywytiOV0KQ6LRYAACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAB8aKyIwLUKz8CyAAAAAElFTkSuQmCC");
-    --gs-surface:var(--gs-black-tile);
-    --gs-type:var(--gs-paper-tile);
+  /* The two native page themes share a dark masthead here. A PNG background
+     can itself be dimmed by the browser, independently of its foreground. */
+  html[data-samsung] body .masthead,
+  html[data-samsung] body .masthead nav.open {
+    background:#101010!important;color:#f5f4ee;
   }
-  @media(prefers-color-scheme:light){
-    html[data-samsung]{--gs-surface:var(--gs-paper-tile);--gs-type:var(--gs-ink-tile)}
+  html[data-samsung] .masthead .brand img {content:normal}
+  html[data-samsung] .masthead .socials a:hover {color:#ffda00;background:none}
+  html[data-samsung] .masthead #toggle {color:#f5f4ee}
+  html[data-samsung] .masthead #toggle i {background-color:currentColor}
+
+  [data-samsung] :is(.whatsapp,.gs-quote,.service .example,.project small,.biglink)[data-paint]{position:relative}
+  [data-samsung] :is(.whatsapp,.gs-quote,.service .example,.project small,.biglink,.shot strong,#social .fast)[data-paint]{isolation:isolate}
+  [data-samsung] [data-paint]>canvas.gs-paint {
+    display:block;position:absolute;inset:0;width:100%;height:100%;
+    z-index:-1;max-width:none;max-height:none;pointer-events:none;animation:none;
   }
-  [data-samsung] body .masthead {background-image:var(--gs-surface)!important}
-  [data-samsung] :is(.masthead nav.open,.stage){background-image:var(--gs-surface)}
-  [data-samsung] :where(.whatsapp,.lab .biglink,.service .example,.shot.diagram strong,.lab .shot strong,#social a.fast,#social a:hover,#wipe,.steps i.lit),
-  [data-samsung] .stage:before,[data-samsung] body .gs-actions .gs-quote {background-image:var(--gs-gold-tile)}
-  @media (max-width:959px),(max-height:659px),(prefers-reduced-motion:reduce){
-    html[data-samsung] .feature.proyectos{background-image:var(--gs-gold-tile)}
+  [data-samsung] :is(.social-float-whatsapp,.contact-links .contact-wa)[data-paint] {position:relative;isolation:isolate}
+  [data-samsung] :is(.social-float-whatsapp,.contact-links .contact-wa)[data-paint]>canvas.gs-paint {border-radius:inherit}
+  [data-samsung] .stage[data-paint]>canvas.gs-paint {display:none}
+  [data-samsung] .feature.proyectos[data-paint]>canvas.gs-paint {z-index:0}
+  /* Match the existing moving mask on wide screens, never cover a reel. */
+  @media(min-width:960px) and (min-height:660px) and (prefers-reduced-motion:no-preference) {
+    [data-samsung] .stage[data-paint]:before {background:transparent}
+    [data-samsung] .stage[data-paint]>canvas.gs-paint {
+      display:block;z-index:-2;opacity:var(--phase,0);
+      clip-path:inset(var(--cover,100%) 0 0);
+    }
+    [data-samsung] .feature.proyectos[data-paint]>canvas.gs-paint {display:none}
   }
-  @media (min-width:1041px) and (min-height:541px){
-    [data-samsung] .project small{background-image:var(--gs-gold-tile)}
+  /* Keep the actual text accessible and selectable. Recolor just the ink
+     independently from the background, without filtering photos or the SVG motion. */
+  [data-samsung] [data-paint]>.gs-paint-text {display:block}
+  [data-samsung] :is(.whatsapp,.lab .biglink)[data-paint]>:is(.gs-paint-text,svg,b) {
+    filter:brightness(0) invert(6.27451%); /* #101010 */
   }
-  @supports (-webkit-background-clip:text) and (-webkit-text-fill-color:transparent) {
-    [data-samsung] :is(.opening h1 b,.masthead nav a,.lead h2,.introcase h2,.policy h1,.serviceintro h1,.editorial h3) {
-      --gs-letters:var(--gs-type);
-    }
-    [data-samsung] .proyectos h2 i {--gs-letters:var(--gs-ink-tile)}
-    [data-samsung] .en-desarrollo h2 i {--gs-letters:var(--gs-black-tile)}
-    [data-samsung] .lab h2 i {--gs-letters:var(--gs-paper-tile)}
-    @media(min-width:960px) and (min-height:660px) and (prefers-reduced-motion:no-preference){
-      [data-samsung] .stage .lab h2 i {--gs-letters:var(--gs-type)}
-    }
-    [data-samsung] :is(.opening h1 b,.masthead nav a,.lead h2,.introcase h2,.policy h1,.serviceintro h1,.editorial h3,.feature h2 i) {
-      background-image:var(--gs-letters);
-      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    }
-    [data-samsung] :is(h1,h2) :is(sup,em){-webkit-text-fill-color:currentColor}
-    html[data-samsung] :is(.whatsapp,.biglink),[data-samsung] body .gs-actions :is(.gs-back,.gs-quote) {
-      background-image:var(--gs-label),var(--gs-panel);
-      -webkit-background-clip:text,padding-box;background-clip:text,padding-box;
-      -webkit-text-fill-color:transparent;
-    }
-    [data-samsung] :is(.whatsapp,.lab .biglink) {--gs-label:var(--gs-black-tile);--gs-panel:var(--gs-gold-tile)}
-    [data-samsung] .feature:not(.lab) .biglink {--gs-label:var(--gs-paper-tile);--gs-panel:var(--gs-black-tile)}
-    [data-samsung] .gs-quote{--gs-label:var(--gs-lab-tile);--gs-panel:var(--gs-gold-tile)}
-    [data-samsung] .gs-back{--gs-label:var(--gs-white-tile);--gs-panel:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAw0lEQVR42u3RMQEAAAzCMETgXysytiOV0KQ6LRYAACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAB8aF27AOJOaGwjAAAAAElFTkSuQmCC")}
-    @media(prefers-color-scheme:light){[data-samsung] .gs-back{--gs-label:var(--gs-black-tile);--gs-panel:var(--gs-paper-tile)}}
-    @media(hover:hover){
-      [data-samsung] .whatsapp:hover{--gs-label:var(--gs-surface);--gs-panel:var(--gs-type)}
-      [data-samsung] .gs-quote:hover{--gs-panel:var(--gs-white-tile)}
-    }
+  [data-samsung] :is(.gs-quote,.shot strong)[data-paint]>:is(.gs-paint-text,svg),
+  [data-samsung] .service .example[data-paint]>div {filter:brightness(0) invert(6.666667%)} /* #111 */
+  [data-samsung] #social a.fast[data-paint]>svg {filter:brightness(0)}
+  [data-samsung] .proyectos[data-paint] h2 i {filter:brightness(0) invert(4.70588%)} /* #0c0c0c */
+  @media(min-width:1041px) and (min-height:541px){
+    [data-samsung] .project small[data-paint]>.gs-paint-text {filter:brightness(0) invert(4.70588%)}
+  }
+  @media(max-width:1040px),(max-height:540px){
+    [data-samsung] .project small[data-paint]>canvas.gs-paint {display:none}
+  }
+  @media(hover:hover){
+    [data-samsung] :is(.whatsapp,.gs-quote,#social a.fast,.social-float-whatsapp,.contact-links .contact-wa)[data-paint]:hover>canvas.gs-paint {display:none}
+    [data-samsung] .whatsapp[data-paint]:hover>:is(.gs-paint-text,svg),
+    [data-samsung] .gs-quote[data-paint]:hover>:is(.gs-paint-text,svg),
+    [data-samsung] #social a.fast[data-paint]:hover>svg {filter:none}
   }
 }
