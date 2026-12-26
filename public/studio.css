@@ -465,3 +465,44 @@
  .stage.curtain #portafolio .showreel{grid-row:auto;height:calc(82svh - var(--head))}
  .stage.curtain #portafolio .biglink{font-size:3.65vw;min-height:42px;margin:0}
 }
+
+/* Portfolio cases */
+@media (min-width:1041px) and (min-height:541px){
+ #works{grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw}
+ #works .print{height:auto;aspect-ratio:9/15}
+ #works .project{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+ #works .project strong{font-size:clamp(1.32rem,1.93vw,2rem)}
+ #works .project p{margin:1rem 0 auto}
+ #works .project small{align-self:start}
+ #caso .introcase{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ #caso .introcase h2{font-size:min(7.1vw,9rem)}
+}
+#caso .introcase .actions:has(.app-link){gap:12px}
+#caso .introcase .app-link{display:inline-flex;align-items:center;padding:.75em 1.35em;min-height:44px;background:var(--tone);color:var(--ink);font-weight:700;border:1px solid var(--tone);border-radius:0}
+#caso .introcase .app-link:hover{background:var(--paper)}
+.case-details{margin:0 0 clamp(2rem,5vw,6rem);border-top:1px solid #595955}
+.case-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,3vw,4rem);padding:clamp(1.6rem,3.5vw,4rem) 0}
+.case-features:has(article:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-details h3{font-size:clamp(1.45rem,2.25vw,2.7rem);line-height:1.04;letter-spacing:-.045em;word-spacing:normal;color:var(--tone);text-wrap:balance}
+.case-details p{max-width:54ch;margin-top:.75em;line-height:1.5;font-size:clamp(1rem,1.18vw,1.35rem);color:#dededa}
+.case-tech{border-block:1px solid #595955;display:flex;align-items:center;gap:1.3rem 3vw;padding:1.45rem 0;justify-content:space-between}
+.case-tech h3{font-size:1.12rem;letter-spacing:-.02em;color:var(--paper)}
+.case-tech ul{display:flex;justify-content:flex-end;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:.55rem}
+.case-tech li{border:1px solid #777;padding:.38rem .58rem;font:600 .89rem/1.1 var(--mono);color:var(--paper)}
+@media(max-width:1040px),(max-height:540px){
+ .casegrid:has(figure:nth-child(3):last-child) figure:not(:first-child){grid-column:span 3}
+ .case-tech{align-items:start;flex-direction:column;gap:1rem}
+ .case-tech ul{justify-content:start}
+ .case-features,.case-features:has(article:nth-child(4)){grid-template-columns:1fr}
+ .case-features article{display:grid;grid-template-columns:1fr 1.6fr;gap:1.5rem}
+ .case-details p{margin:0}
+ .case-details h3{font-size:clamp(1.2rem,3vw,1.55rem)}
+}
+@media(max-width:640px){
+ .case-features article{display:block}
+ .case-details p{margin-top:.5rem;font-size:.96rem}
+ .case-tech li{font-size:.8rem}
+ #caso .introcase .actions:has(.app-link){gap:.5rem;grid-column:1/-1}
+ #caso .introcase .app-link{padding:.65em .8em}
+ #caso .introcase h2{font-size:7.6vw}
+}

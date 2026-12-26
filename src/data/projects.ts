@@ -67,22 +67,17 @@ export const projects: Project[] = [
   },
   {
     "slug": "desloque-party",
-    "name": "Desloque Party",
-    "url": null,
-    "cover": null,
+    "name": "Desloque",
+    "url": "https://desloque-web.vercel.app/",
+    "cover": "/cases/desloque-web.jpg",
+    "mobileCover": "/cases/desloque-movil.jpg",
     "featured": true,
-    "category": {
-      "es": "PWA · Eventos",
-      "en": "PWA · Events"
-    },
+    "category": { "es": "Web y app privada · Eventos", "en": "Website and private app · Events" },
     "description": {
-      "es": "Espacios privados para eventos e invitaciones.",
-      "en": "Private spaces for events and invitations."
+      "es": "Una web y una aplicación instalable para reunir fotos, videos y conversaciones de cada evento en un álbum por invitación.",
+      "en": "A website and an installable app that bring event photos, videos and conversations together in an invitation-only album."
     },
-    "status": {
-      "es": "Web en preparación",
-      "en": "Website in preparation"
-    }
+    "status": { "es": "En línea", "en": "Live" }
   }
 
 ];

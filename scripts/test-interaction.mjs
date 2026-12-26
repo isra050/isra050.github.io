@@ -59,6 +59,14 @@ try {
   await page.locator('#proyectos a[href="#soy-altar"]').first().click();
   await page.locator('#caso:not([hidden])').waitFor({state:'visible'});
   assert.match(await page.locator('#caso').innerText(),/Soy Altar/i);
+  assert.match(await page.locator('#caso .case-features').innerText(),/Vistas de YouTube/i);
+  assert.match(await page.locator('#caso .case-tech').innerText(),/Payload CMS/i);
+  await page.locator('#caso .back').click();
+  await page.locator('#works a[href="#desloque-party"]').click();
+  await page.locator('#caso .app-link').waitFor({state:'visible'});
+  assert.equal(await page.locator('#caso .app-link').getAttribute('href'),'https://desloque.vercel.app/');
+  assert.equal(await page.locator('#caso .introcase .talk').getAttribute('href'),'https://desloque-web.vercel.app');
+  assert.equal(await page.locator('#caso .trail a[href="#soy-altar"]').count(),1);
   await page.goto(root+'/proyectos/soy-altar/');
   assert.match(await page.locator('h1').innerText(),/Soy Altar/);
   assert.equal(await page.locator('.case-visit').getAttribute('href'),'https://soyaltar.com');

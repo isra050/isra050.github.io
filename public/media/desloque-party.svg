@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 -80 720 1280">
+ <rect width="720" height="1280" y="-80" fill="#c9b9ff"/>
+ <g font-family="Arial, sans-serif" fill="#211d24" text-anchor="middle">
+ <text x="145" y="-12" font-size="22" letter-spacing="2">GALICIA STUDIO</text><path d="M284 -19H606M633 -19H669M651 -37V-1" stroke="#211d24" stroke-width="3"/>
+ <text x="353" y="161" font-size="145" font-weight="900" letter-spacing="-13">desloque.</text>
+ <path d="M60 213H660M60 997H660" stroke="#211d24" stroke-width="3"/>
+ <g transform="translate(347,585) rotate(-12)">
+  <path fill="#211d24" opacity=".23" d="M-218-267H250V300H-218z"/>
+  <path fill="white" d="M-234-280H234V280H-234z"/>
+  <rect x="-210" y="-256" width="420" height="424" fill="#ffb9dc"/>
+  <path transform="translate(0 -18) scale(3.6)" fill="#e91e63" d="M0,28C22,38,-26,8,-40,-8C-56,-22,-30,-30,-14,-40C4,-50,-10,-26,0,-18C10,-10,-4,-50,14,-40C30,-30,56,-22,40,-8C26,8,-22,38,0,28Z"/>
+  <text x="0" y="239" font-size="41" font-weight="bold" letter-spacing="-2.4">Que el momento siga.</text>
+ </g>
+ <g transform="translate(568 622) rotate(11)"><circle r="100" fill="#ffdd54"/>
+ <path d="M-61 0H61M0-61V61M-43-43L43 43M-43 43L43-43" stroke="#211d24" stroke-width="19"/></g>
+ <g font-weight="bold" font-size="27" letter-spacing="2"><text x="360" y="1059">WEB + APLICACIÓN PRIVADA</text></g>
+ </g>
+<path d="M60 1100H660" stroke="#211d24" stroke-width="3"/><text x="360" y="1160" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" font-weight="900" letter-spacing="-1" fill="#211d24">GALICIA STUDIO</text></svg>
