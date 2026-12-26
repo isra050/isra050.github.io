@@ -49,6 +49,10 @@ export async function verifyThemes(browser, root) {
     assert.equal(await cta.evaluate(n=>getComputedStyle(n).backgroundImage),'none');
     assert.equal(await cta.evaluate(n=>getComputedStyle(n).forcedColorAdjust),'auto');
     assert.notEqual(await cta.evaluate(n=>getComputedStyle(n).webkitTextFillColor),'rgba(0, 0, 0, 0)');
+    await page.emulateMedia({forcedColors:'none'});
+    await page.goto(root+'/lab/personalizados/');
+    await page.locator('.gs-actions .gs-quote').waitFor({state:'visible',timeout:5000});
+    assert(await page.locator('.gs-actions .gs-back').isVisible());
     await page.close();
     console.log('Passed light, dark, graphic fallback and forced colors',width);
   }

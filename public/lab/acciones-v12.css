@@ -21,7 +21,7 @@ body .gs-actions a:focus-visible{outline:3px solid #468eff;outline-offset:-4px}
 }
 footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 @media(min-width:761px){
- body:has(dialog[open],.drawer.open,.cart.open,#toast:not([hidden])) .gs-actions{display:none}
+ body:has(dialog[open],.drawer.open,.cart.open,#toast:not(.toast):not([hidden]),#toast.toast.show) .gs-actions{display:none}
 }
 @media(max-width:760px){
  html{--gs-height:calc(52px + env(safe-area-inset-top));scroll-padding-top:var(--gs-height)}
