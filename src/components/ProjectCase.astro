@@ -5,8 +5,9 @@ import {featuredProjects,projectPath,type Project,type Locale} from '../data/pro
 interface Props {project:Project;lang:Locale}
 const {project,lang}=Astro.props;
 const en=lang==='en',soy=project.slug==='soy-altar',ld=project.slug==='constructora-ld',desloque=project.slug==='desloque-party',complete=soy||ld,root=en?'/en/':'/';
+const gym=project.slug==='lifes-gym';
 const index=featuredProjects.findIndex(p=>p.slug===project.slug);
-const number=String(index+1).padStart(2,'0');
+const number=index<0?(en?'ARCHIVE':'ARCHIVO'):String(index+1).padStart(2,'0');
 const cover=project.shareCover&&(existsSync('public'+project.shareCover)?project.shareCover:project.shareCoverSource);
 const capture=complete&&project.cover&&existsSync('public'+project.cover)?project.cover:null;
 const mobile=complete&&project.mobileCover&&existsSync('public'+project.mobileCover)?project.mobileCover:null;
@@ -15,14 +16,23 @@ const next=featuredProjects[(index+1)%featuredProjects.length];
 const facts=ld?(en?[['PROJECT','Corporate website'],['WORK','Web design & development'],['YEAR','2026'],['STATUS',project.status[lang]]]:[['PROYECTO','Sitio web corporativo'],['TRABAJO','Diseño y desarrollo web'],['AÑO','2026'],['ESTADO',project.status[lang]]]):en?[['PROJECT','Official music ministry website'],['WORK','Web design & development'],['YEAR','2026'],['STATUS',project.status[lang]]]:[['PROYECTO','Sitio oficial del ministerio musical'],['TRABAJO','Diseño y desarrollo web'],['AÑO','2026'],['ESTADO',project.status[lang]]];
 const features=ld?(en?[['01','Services and expertise','Dedicated pages for construction services and their applications.'],['02','Real project portfolio','A project page documents work at El Tijerazo, Sambil Maracaibo with authentic photographs.'],['03','Built for each screen','A project inquiry form prepares a quote request for WhatsApp or email.']]:[['01','Servicios y especialidades','Páginas dedicadas a los servicios de construcción y sus aplicaciones.'],['02','Portafolio de obras reales','Una ficha documenta los trabajos en El Tijerazo, Sambil Maracaibo, con fotografías reales.'],['03','Adaptado a cada pantalla','El formulario prepara una solicitud de presupuesto para enviar por WhatsApp o correo.']]):en?[['01','Music in one place','Discography, individual songs and direct links to listening platforms.'],['02','An identity online','A dedicated website for the ministry, its visual identity and content.'],['03','Editorial dashboard and YouTube views','The team publishes with Payload CMS. Song visits refresh YouTube views once an hour has passed since the previous check.']]:[['01','Música en un solo lugar','Discografía, canciones individuales y accesos directos a las plataformas musicales.'],['02','Identidad digital propia','Un espacio para el ministerio, su identidad visual y sus contenidos.'],['03','Panel editorial y vistas de YouTube','El equipo edita y publica desde Payload CMS. Si ha pasado una hora desde la última consulta, la siguiente visita a una canción actualiza las vistas de YouTube.']];
 ---
-<Base lang={lang} pageTitle={project.name+' — Galicia Studio'} pageDescription={project.description[lang]} esPath={projectPath(project.slug,'es')} enPath={projectPath(project.slug,'en')} socialImage={cover||undefined}>
+<Base lang={lang} noindex={!project.featured} pageTitle={project.name+' · '+project.category[lang]+' | Galicia Studio'} pageDescription={project.description[lang]} esPath={projectPath(project.slug,'es')} enPath={projectPath(project.slug,'en')} socialImage={cover||undefined}>
 <article class="project-case" id="home">
 <section class="shell case-hero">
  <div class="section-top micro"><a class="case-back" href={root+'#work'}>← {en?'All projects':'Todos los proyectos'}</a><span>{number} / {en?'SELECTED WORK':'PROYECTO SELECCIONADO'}</span></div>
  <div class="case-heading"><div><span class="micro">{project.category[lang]} / {project.status[lang]}</span><h1>{project.name}<span class="case-dot">.</span></h1></div><div><p>{project.description[lang]}</p><div class="case-actions">{project.url&&<a class="cta case-visit" href={project.url} target="_blank" rel="noopener noreferrer">{en?'Visit website':'Visitar sitio web'} ↗</a>}{desloque&&<a class="cta light" href="https://desloque.vercel.app/" target="_blank" rel="noopener noreferrer">{en?"Open app":"Abrir la app"} ↗</a>}{project.instagramPost&&<a class="cta light case-promo" href={project.instagramPost} target="_blank" rel="noopener noreferrer">{en?'Watch promotional video':'Ver vídeo promocional'} ↗</a>}</div></div></div>
- {cover&&<figure class="case-cover"><img src={cover} alt={en?'Official share image for '+project.name:'Imagen oficial de presentación de '+project.name} fetchpriority="high" decoding="async"/><figcaption class="micro">{en?'OFFICIAL LINK PREVIEW':'IMAGEN OFICIAL PARA COMPARTIR'} / {project.name.toUpperCase()}</figcaption></figure>}
+ {cover&&!desloque&&<figure class="case-cover"><img src={cover} alt={en?'Official share image for '+project.name:'Imagen oficial de presentación de '+project.name} fetchpriority="high" decoding="async"/><figcaption class="micro">{en?'OFFICIAL LINK PREVIEW':'IMAGEN OFICIAL PARA COMPARTIR'} / {project.name.toUpperCase()}</figcaption></figure>}
 </section>
-{desloque?<section class="shell case-section">
+{gym?<section class="shell case-section">
+ <h2>{en?'From comparing plans to joining the gym.':'De comparar planes a pedir la inscripción.'}</h2>
+ <div class="case-features">
+  <div><h3>{en?'Membership plans':'Planes de entrenamiento'}</h3><p>{en?'The monthly plan is selected first. Visitors can compare the other durations on the same screen.':'El plan mensual aparece seleccionado al entrar. El visitante puede comparar las demás opciones por duración desde la misma pantalla.'}</p></div>
+  <div><h3>{en?'The first visit':'Primera visita'}</h3><p>{en?'Photos, opening hours and a map help new members plan their first visit.':'Las fotografías, los horarios y el mapa permiten conocer la sala y preparar la primera visita al gimnasio.'}</p></div>
+  <div><h3>WhatsApp</h3><p>{en?'Selecting a membership prepares an editable message for the gym with the chosen plan.':'Al elegir una modalidad, la web prepara un mensaje editable para el gimnasio con el plan seleccionado.'}</p></div>
+ </div>
+ <p>Astro · TypeScript · Cloudflare Pages · WhatsApp</p>
+ <div class="case-screens"><figure class="screen-desktop"><video style="width:100%" preload="none" poster="/cases/funcional.webp" playsinline controls muted aria-label={en?'Silent website walkthrough':'Recorrido de la web sin sonido'} src="/cases/lifes.mp4"></video><figcaption>{en?'Website walkthrough':'Recorrido por el sitio web'}</figcaption></figure><figure class="screen-mobile"><img src="/media/lifes-gym-reel.webp" alt={en?'Life’s Gym project cover':'Portada de Life’s Gym'} loading="lazy"/></figure></div>
+ </section>:desloque?<section class="shell case-section">
  <h2>{en?'An album for the whole group.':'Un álbum para todo el grupo.'}</h2>
  <div class="case-features">
   <div><h3>{en?'Public website':'Web pública'}</h3><p>{en?'Request a space via WhatsApp or sign into the app from the website.':'Desde la web puedes solicitar un espacio por WhatsApp o entrar en la aplicación.'}</p></div>

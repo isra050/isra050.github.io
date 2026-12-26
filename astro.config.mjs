@@ -1,2 +1,11 @@
 import {defineConfig} from 'astro/config';
-export default defineConfig({site:'https://galiciastudio.com',output:'static',trailingSlash:'always'});
+import {sitemap} from './scripts/sitemap.mjs';
+
+const site='https://galiciastudio.com';
+export default defineConfig({
+  site,output:'static',trailingSlash:'always',
+  integrations:[{
+    name:'galicia-sitemap',
+    hooks:{'astro:build:done':({dir})=>sitemap(dir,new URL(site))}
+  }]
+});

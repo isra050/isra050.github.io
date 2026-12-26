@@ -1,10 +1,11 @@
 export type Locale = 'es' | 'en';
 type Localized = Record<Locale, string>;
-export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; editorialDesktop?: string; editorialMobile?: string; instagramPost?: string | null; reelCover?: string; featured: boolean; category: Localized; description: Localized; status: Localized }
+export interface Project { slug: string; name: string; url: string | null; cover: string | null; mobileCover?: string | null; shareCover?: string; shareCoverSource?: string; editorialDesktop?: string; editorialMobile?: string; instagramPost?: string | null; reelCover?: string; featured: boolean; poster?: string; category: Localized; description: Localized; status: Localized }
 // Use only authentic screenshots. Set instagramPost to the exact public post/reel permalink.
 export const projects: Project[] = [
   {
     "slug": "soy-altar",
+    "poster": "/media/soy-altar-reel.webp",
     "name": "Soy Altar",
     "url": "https://soyaltar.com",
     "cover": "/projects/soy-altar-desktop.png",
@@ -14,7 +15,7 @@ export const projects: Project[] = [
       "en": "Website · Music"
     },
     "description": {
-      "es": "Una presencia digital para un ministerio musical, que reúne su música, contenido y plataformas en un mismo lugar.",
+      "es": "Sitio oficial de Soy Altar con panel editorial, páginas para cada canción, enlaces de escucha y actualización automática de vistas de YouTube.",
       "en": "A digital home for a music ministry, bringing music, content and platforms together."
     },
     "status": {
@@ -31,6 +32,7 @@ export const projects: Project[] = [
   },
   {
     "slug": "constructora-ld",
+    "poster": "/media/constructora-ld-reel.webp",
     "instagramPost": "https://www.instagram.com/reel/Dgy0_5ZARJY/",
     "reelCover": "/projects/constructora-ld-reel.webp",
     "name": "Constructora LD",
@@ -43,7 +45,22 @@ export const projects: Project[] = [
     "editorialMobile": "/covers/constructora-ld-cover-mobile.webp",
     "featured": true,
     "category": {"es":"Sitio web · Construcción","en":"Website · Construction"},
-    "description": {"es":"Una presencia corporativa que reúne los servicios, la trayectoria y las obras de Constructora LD en un sitio web propio.","en":"A corporate website bringing Constructora LD’s services, company profile and projects together under its own domain."},
+    "description": {"es":"Sitio web de Constructora LD en Maracaibo con servicios de construcción y revestimientos, obras comerciales y solicitudes de presupuesto.","en":"A corporate website bringing Constructora LD’s services, company profile and projects together under its own domain."},
+    "status": {"es":"Publicado","en":"Live"}
+  },
+  {
+    "slug": "lifes-gym",
+    "name": "Life’s Gym",
+    "url": "https://lifesgym.fit",
+    "cover": "/cases/sala.webp",
+    "poster": "/media/lifes-gym-reel.webp",
+    "shareCover": "/cases/sala.webp",
+    "featured": true,
+    "category": {"es":"Sitio web · Gimnasio","en":"Website · Fitness"},
+    "description": {
+      "es":"Diseño y desarrollo de la web de Life’s Gym para comparar planes de entrenamiento, consultar horarios y solicitar la inscripción por WhatsApp.",
+      "en":"A mobile-friendly website for Life’s Gym where visitors compare memberships, check opening hours and ask about joining via WhatsApp."
+    },
     "status": {"es":"Publicado","en":"Live"}
   },
   {
@@ -51,7 +68,7 @@ export const projects: Project[] = [
     "name": "EduFinance",
     "url": "https://edufinance.online",
     "cover": null,
-    "featured": true,
+    "featured": false,
     "category": {
       "es": "SaaS · Educación",
       "en": "SaaS · Education"
@@ -67,6 +84,8 @@ export const projects: Project[] = [
   },
   {
     "slug": "desloque-party",
+    "poster": "/media/desloque-party.svg",
+    "shareCover": "/cases/desloque-web.jpg",
     "name": "Desloque",
     "url": "https://desloque-web.vercel.app/",
     "cover": "/cases/desloque-web.jpg",

@@ -1,0 +1,64 @@
+---
+import portfolio from '../../portfolio.html?raw';
+import {featuredProjects,projectPath} from '../../data/projects';
+const site=Astro.site!;
+const canonical=new URL('/proyectos/',site).href;
+const title='Proyectos de diseño web y aplicaciones | Galicia Studio';
+const description='Conoce los sitios web y aplicaciones de Galicia Studio. Explora cada proyecto, sus funciones, las tecnologías utilizadas y el trabajo de diseño y desarrollo.';
+const list={'@context':'https://schema.org','@type':'CollectionPage',name:title,description,url:canonical,inLanguage:'es-VE',
+ mainEntity:{'@type':'ItemList',itemListElement:featuredProjects.map((p,i)=>({
+  '@type':'ListItem',position:i+1,name:p.name,url:new URL(projectPath(p.slug,'es'),site).href
+ }))}};
+// Keep the portfolio header, social controls and footer identical across both entry points.
+function fragment(start:string,end:string){
+ const a=portfolio.indexOf(start);
+ const b=portfolio.indexOf(end,a);
+ if(a<0||b<0)throw Error('Missing portfolio fragment '+start);
+ return portfolio.slice(a,b+end.length)
+  .replaceAll('href="#proyectos"','href="/proyectos/" aria-current="page" data-active')
+  .replace(/href="#(inicio|servicios|lab|en-desarrollo)"/g,'href="/#$1"');
+}
+const header=fragment('<header class="masthead"','</header>');
+const footer=fragment('<footer class="colophon"','</aside>');
+const theme=fragment('<meta name="color-scheme"','</script>');
+const styles=fragment('<link rel="icon"','</head>').replace('</head>','');
+---
+<!doctype html>
+<html lang="es-VE">
+<head>
+ <meta charset="utf-8"/>
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+ <Fragment set:html={theme}/>
+ <title>{title}</title>
+ <meta name="description" content={description}/>
+ <meta name="robots" content="index,follow,max-image-preview:large"/>
+ <link rel="canonical" href={canonical}/>
+ <meta property="og:type" content="website"/>
+ <meta property="og:url" content={canonical}/>
+ <meta property="og:title" content={title}/>
+ <meta property="og:description" content={description}/>
+ <meta property="og:image" content={new URL('/brand/og-galicia.png',site).href}/>
+ <meta name="twitter:card" content="summary_large_image"/>
+ <script type="application/ld+json" is:inline set:html={JSON.stringify(list)}></script>
+ <Fragment set:html={styles}/>
+ <style is:inline>
+  .lead h1{font-size:min(6.9vw,13svh);line-height:.91;letter-spacing:-.05em;font-weight:870;margin:0}
+  @media(max-width:1040px),(max-height:540px){.lead h1{font-size:8vw;line-height:.98}}
+  @media(max-width:599px){.lead h1{font-size:11vw}}
+ </style>
+</head>
+<body id="arriba">
+ <Fragment set:html={header}/>
+ <main id="proyectos" class="page">
+  <section class="lead"><h1>Proyectos<em>.</em></h1><p>Sitios web y aplicaciones. Explora cada proyecto para conocer cómo funciona y con qué tecnologías lo construimos.</p></section>
+  <div id="works">
+   {featuredProjects.map((project,i)=><a class="project" style={'--order:'+i} href={projectPath(project.slug,'es')}>
+    <div class="print"><img src={project.poster||project.cover} loading={i===0?'eager':'lazy'} decoding="async" alt={'Portada de '+project.name}/></div>
+    <strong>{project.name}</strong><span>{project.category.es}</span><p>{project.description.es}</p><small>Ver caso completo +</small>
+   </a>)}
+  </div>
+  <div class="trail"><a href="/#en-desarrollo">En desarrollo</a><a href="/#lab">Ver propuestas</a></div>
+ </main>
+ <Fragment set:html={footer}/>
+</body>
+</html>

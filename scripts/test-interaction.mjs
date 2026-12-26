@@ -1,3 +1,4 @@
+import "./test-sitemap.mjs";
 import {verifyThemes} from "./test-themes.mjs";
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
