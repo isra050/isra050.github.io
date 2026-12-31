@@ -55,18 +55,32 @@ function detailSection(id){
  </section>`;
 }
 const labData=[
- {id:'tecnologia',title:'Tecnología',tint:'#ffda00',brief:'Compara celulares, relojes y equipos para el hogar. Arma un pedido desde el catálogo.',pics:['images/iphone-17-pro-max-silueta.webp','images/control-inalambrico-dualsense-silueta.webp']},
+ {id:'tecnologia',title:'Tecnología',tint:'#ffda00',brief:'Explora la tienda y consulta el panel de administración en modo de solo lectura.',pics:['images/iphone-17-pro-max-silueta.webp','images/control-inalambrico-dualsense-silueta.webp']},
  {id:'personalizados',title:'Estampados',tint:'#ffcd60',brief:'Elige el color, la talla y el diseño de una prenda o cotiza uniformes al mayor.',pics:['assets/hero-v12.webp','assets/colores.webp']},
  {id:'fotografia',title:'Fotografía',tint:'#ff7860',brief:'Explora las sesiones, compara una restauración y prepara una solicitud de presupuesto.',pics:['portada1-v12.webp','portada3-v12.webp']},
  {id:'industrial',title:'Suministros industriales',tint:'#7ebaff',brief:'Busca por referencia entre 398 productos industriales y prepara un pedido por sede.',pics:['hero.jpg','x6180.jpg']}
 ];
+const technologyStore='https://galicia-demo-tecnologia-preview.citrus-elk-6429.chatgpt.site/';
 const demoPath=d=>'/lab/'+d.id+'/';
 const photo=(d,n)=>'<i aria-hidden="true" class="photo" style="background-image:url('+demoPath(d)+d.pics[n]+')"></i>';
 // Keep the canonical URL for sharing, new tabs and crawlers. Normal clicks
 // still use the existing animated views and their hash-based history.
 const caseLink=id=>'href="/proyectos/'+id+'/" data-view="'+id+'"';
 $('works').innerHTML=works.map((w,i)=>'<a '+caseLink(w.id)+' class="project" style="--order:'+i+'"><div class="print"><img loading="lazy" decoding="async" src="'+covers[i]+'" alt="Portada de '+w.name+'"></div><strong>'+w.name+'</strong><span>'+w.cat+'</span><p>'+w.brief+'</p><small>Ver caso completo +</small></a>').join('');
-$('demos').innerHTML=labData.map((d,i)=>'<a class="sample" href="'+demoPath(d)+'" style="--order:'+i+';--tint:'+d.tint+'"><div class="duo">'+photo(d,0)+photo(d,1)+'</div><strong>'+d.title+'</strong><p>'+d.brief+'</p><small>Abrir propuesta +</small></a>').join('');
+$('demos').innerHTML=labData.map((d,i)=>{
+ const style='--order:'+i+';--tint:'+d.tint;
+ const body='<div class="duo">'+photo(d,0)+photo(d,1)+'</div><strong>'+d.title+'</strong><p>'+d.brief+'</p>';
+ if(d.id!=='tecnologia')return '<a class="sample" href="'+demoPath(d)+'" style="'+style+'">'+body+'<small>Abrir propuesta +</small></a>';
+ const external='target="_blank" rel="noopener noreferrer"';
+ return `<article class="sample" style="${style};position:relative">
+   ${body}
+   <div style="display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:.6rem;font-size:.9rem;font-weight:700">
+    <a href="${technologyStore}" ${external} style="background:var(--accent);color:#101010;padding:.7rem .85rem">
+     <span aria-hidden="true" style="position:absolute;inset:0"></span>Ver tienda ↗</a>
+    <a href="${technologyStore}panel/" ${external} aria-label="Ver panel de tecnología en modo de solo lectura" style="position:relative;border:1px solid currentColor;padding:calc(.7rem - 1px) calc(.85rem - 1px)">Ver panel ↗</a>
+   </div>
+  </article>`;
+}).join('');
 let shown=0,picture=0;
 function gallery(index){
  const photos=stories[shown].photos;
@@ -94,7 +108,7 @@ let active='';
 function route(){
  if(anchors.has(location.hash))history.replaceState(history.state,"",anchors.get(location.hash));
  const key=location.hash.slice(1),w=works.findIndex(x=>x.id===key),i=labData.findIndex(x=>x.id===key);
- if(i>=0){location.replace(demoPath(labData[i]));return}
+ if(i>=0){location.replace(key==='tecnologia'?technologyStore:demoPath(labData[i]));return}
  const dest=w>=0?'caso':paths.slice(0,4).includes(key)?key:'inicio';
  panel.close();
  if(active&&!compact.matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('wipe').animate([{transform:'scaleY(1)',transformOrigin:'top'},{transform:'scaleY(0)',transformOrigin:'top'}],{duration:430,easing:'cubic-bezier(.67,0,.18,1)'});
